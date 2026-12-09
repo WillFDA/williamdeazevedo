@@ -131,9 +131,22 @@ La surveillance des échéances, les sauvegardes, les mises à jour et le contra
 
 Le meilleur moment pour préparer un départ, c’est le jour où tout va bien : gardez dès la mise en ligne vos identifiants à votre nom, une copie récente du site et les échéances dans votre agenda. Les accès à réclamer, les DNS, la messagerie et l’ordre de la bascule sont détaillés dans [changer de prestataire web](/articles/changer-prestataire-web/).
 
-Cas inventé pour l’illustration : une entreprise de paysage confie son site à un prestataire qui ouvre tout sur son propre compte et lui refacture chaque année « l’hébergement ». Il cesse son activité sans prévenir, personne ne renouvelle le domaine, le site disparaît et les e-mails liés au nom ne reçoivent plus rien. Titulaire du domaine, avec ses accès et une copie du site, elle aurait renouvelé elle-même et confié le site à quelqu’un d’autre ; sans cela, elle doit retrouver le bureau d’enregistrement avant que n’importe qui puisse prendre le nom.
-
 Après un déménagement, vérifiez que [Google trouve encore votre site](/articles/site-pas-sur-google/). Si la structure ou l’outil changent aussi, c’est une [refonte de site internet](/refonte-site-internet/).
+
+### Relevé réel : à qui appartient ce site, le 09/12/2026
+
+Pour voir ce que donne ce contrôle en vrai, voici celui de mon propre domaine, relevé le 09/12/2026 vers 23 h 10 (UTC) avec deux commandes publiques : `whois williamdeazevedo.fr` (l’annuaire de l’Afnic, qui gère le `.fr`) et `dig williamdeazevedo.fr NS` puis `A` (l’annuaire DNS). J’ai filtré la sortie pour n’en garder que les champs techniques ; aucune coordonnée n’y figure.
+
+| Champ relevé | Valeur | Ce que cela vous apprend |
+| --- | --- | --- |
+| `status` / `hold` | `ACTIVE` / `NO` | Le nom est actif et non bloqué |
+| `created` / `Expiry Date` | 12/05/2023 / 12/05/2027 | Le renouvellement est à suivre avant le 12/05/2027 |
+| Bureau d’enregistrement | IONOS SE | Là où se paie et se renouvelle le nom |
+| `holder-c`, `type`, `anonymous` | `ANO00-FRNIC`, `PERSON`, `YES` | Titulaire personne physique, en diffusion restreinte : ses coordonnées ne sont pas publiées |
+| `nserver` | `lola.ns.cloudflare.com`, `maxim.ns.cloudflare.com` | Les réglages DNS se font chez Cloudflare, pas chez IONOS |
+| Adresses IP (`A`) | `104.21.7.53`, `172.67.135.198` | Le site répond depuis Cloudflare (en-tête `server: cloudflare`) |
+
+Trois acteurs, donc : IONOS pour le nom, Cloudflare pour le DNS et l’hébergement, et un titulaire personne physique. Ce site étant édité par une entreprise individuelle, c’est cohérent ; pour une société, le `whois` devrait montrer une personne morale, sinon le nom appartient à quelqu’un d’autre que l’entreprise. Le whois ne vous dira pas qui est derrière une diffusion restreinte : demandez au bureau d’enregistrement votre attestation de titularité.
 
 ## Les 6 questions à poser avant de signer
 

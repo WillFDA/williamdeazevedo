@@ -148,15 +148,34 @@ Votre boîte reçoit vos devis, vos factures, et les liens de réinitialisation 
 - **la double authentification**, quand votre fournisseur la propose : un code demandé à chaque connexion depuis un nouvel appareil ;
 - **un coup d’œil, de temps en temps, aux règles de redirection** et à l’historique des connexions : une règle que vous n’avez pas créée est l’un des signes de piratage cités par Cybermalveillance.gouv.fr, qui détaille aussi les étapes à suivre si cela arrive.
 
-## Exemple fictif : un plombier passe à une adresse à son nom
+## Relevé réel : les réglages e-mail de ce site le 09/12/2026
 
-Exemple fictif, inventé pour l’illustration : un plombier installé à Poissy, qui n’existe pas. Il envoie ses devis depuis une adresse Gmail ouverte à ses débuts ; son site a son propre nom de domaine.
+Voici les réglages publiés par le domaine de ce site (relevé le 09/12/2026 vers 23 h 10 UTC avec l’outil `dig` 9.18, qui interroge l’annuaire du domaine, le DNS) :
 
-- **Il vérifie le domaine** : il est au nom de l’entreprise, mais le compte du bureau d’enregistrement est lié à l’adresse de l’ancien prestataire. Il la remplace par une adresse qu’il lit, hors de son domaine.
-- **Il choisit la messagerie** : seul, il prend la boîte incluse avec son domaine, crée contact@ pour le site et le compte de sa [fiche Google](/articles/fiche-google-my-business-artisan/), et une adresse à son prénom.
-- **Il pose la question des réglages** à son fournisseur : MX, SPF et DKIM sont en place, DMARC manque. Le fournisseur l’ajoute.
-- **Il teste** : un message vers une adresse Gmail arrive en boîte de réception, une demande du formulaire aussi.
-- **Il prévient** ses clients réguliers, met à jour ses devis, ses cartes de visite et sa camionnette, et continue de lire l’ancienne adresse pendant la transition.
+```sh
+dig +noall +answer williamdeazevedo.fr MX                     # qui reçoit les e-mails
+dig +noall +answer williamdeazevedo.fr TXT                    # SPF s'il existe
+dig +noall +answer _dmarc.williamdeazevedo.fr TXT             # DMARC
+dig +noall +answer google._domainkey.williamdeazevedo.fr TXT  # DKIM, pour un sélecteur donné
+```
+
+| Réglage | Réponse obtenue | Ce que cela veut dire |
+| --- | --- | --- |
+| MX | Aucune ligne | Le domaine n’annonce aucun serveur de réception |
+| TXT (SPF) | Une seule ligne : `google-site-verification=…` | C’est la preuve de propriété pour la Search Console, pas un SPF |
+| DMARC | Aucune ligne | Aucune consigne pour un message qui imiterait le domaine |
+| DKIM | Aucune ligne sur 17 sélecteurs courants (`google`, `default`, `selector1`, `s1`…) | Aucune signature trouvée ; une clé publiée sous un autre nom resterait invisible à ce test |
+
+Pour écarter une erreur de cache, j’ai reposé les mêmes questions directement aux serveurs de noms du domaine, chez Cloudflare (`dig @lola.ns.cloudflare.com +norec`) : réponse `NOERROR` avec zéro ligne pour MX et DMARC. Le domaine existe, ces réglages n’y sont simplement pas.
+
+Ce que j’en lis, sans arrondir : ce domaine ne sert pas à l’e-mail, et l’adresse de contact affichée sur ce site est une adresse Gmail. C’est l’écart que cet article déconseille, et je le laisse visible. Le relevé montre aussi un second point : un domaine qui n’envoie pas d’e-mail devrait l’annoncer, pour qu’on ne puisse pas l’imiter facilement. Le guide du gouvernement britannique pour ces domaines recommande quatre lignes :
+
+- un SPF `v=spf1 -all` : aucun serveur n’est autorisé à envoyer au nom du domaine ;
+- un DMARC `p=reject` : les messages qui l’imitent doivent être rejetés ;
+- une clé DKIM vide ;
+- un « MX nul » (priorité `0`, valeur `.`), défini par la norme RFC 7505 : le domaine n’accepte aucun e-mail.
+
+Sur ce domaine, aucune de ces quatre lignes n’est publiée le jour du relevé. Le jour où une adresse à ce nom sera créée, ce sont les vrais MX, SPF, DKIM et DMARC du fournisseur qui les remplaceront.
 
 ## Votre site et votre adresse pro : parlons-en
 
@@ -197,6 +216,8 @@ Deux causes à regarder d’abord : des réglages SPF, DKIM ou DMARC absents ou
 - [Aide Gmail : consignes pour les expéditeurs de messages](https://support.google.com/a/answer/81126?hl=fr) (exigences depuis le 1er février 2024), lu le 12/11/2026
 - [Aide Google Workspace : à propos des méthodes d’authentification](https://support.google.com/a/answer/10583557?hl=fr), lu le 12/11/2026
 - [Aide Gmail : modifications apportées à la prise en charge des comptes de messagerie tiers](https://support.google.com/mail/answer/17101213?hl=fr) (janvier 2027), lu le 09/12/2026
+- [GOV.UK : Protect domains that do not send email](https://www.gov.uk/guidance/protect-domains-that-dont-send-email) (en anglais) : SPF `-all`, DMARC `reject`, DKIM vide et MX nul pour un domaine sans e-mail, lu le 09/12/2026
+- [IETF, RFC 7505 : A "Null MX" No Service Resource Record](https://www.rfc-editor.org/rfc/rfc7505.html) (en anglais) : le MX nul d’un domaine qui n’accepte aucun e-mail, lu le 09/12/2026
 - [Cloudflare : qu’est-ce qu’un enregistrement DNS MX ?](https://www.cloudflare.com/fr-fr/learning/dns/dns-records/dns-mx-record/), lu le 12/11/2026
 - [Cybermalveillance.gouv.fr : que faire en cas de piratage d’une boîte mail ?](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/que-faire-en-cas-de-piratage-de-boite-mail), lu le 12/11/2026
 - [Cybermalveillance.gouv.fr : la sécurité des usages pro-perso](https://www.cybermalveillance.gouv.fr/medias/2019/11/Fiche-pratique_usages-pro-perso.pdf), lu le 12/11/2026

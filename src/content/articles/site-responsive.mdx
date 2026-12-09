@@ -124,18 +124,38 @@ Tout dépend du nombre de problèmes et de leur origine.
 
 Si vous hésitez sur l’outil, l’article [Wix ou WordPress (ou sur mesure)](/articles/wix-ou-wordpress/) compare les options.
 
-## Exemple fictif : une paysagiste teste son site
+## Test réel : deux sites mesurés le 09/12/2026
 
-**Cas inventé pour l’illustration, sans cliente réelle derrière.** Une paysagiste de Saint-Germain-en-Laye a un site créé à partir d’un modèle il y a plusieurs années ; il s’affiche bien sur son ordinateur. Elle fait le parcours du client sur son téléphone :
+J’ai passé ce contrôle sur deux sites que j’ai réalisés : le mien et celui de [SARL LE FELLIC](/realisations/le-fellic/), relevé le 09/12/2026 entre 23 h 11 et 23 h 19 UTC. Méthode : Lighthouse 12.8.2 en mode mobile (débit simulé), trois passages sur chaque page d’accueil et score médian retenu ; puis Chromium piloté par script à 320 pixels de large, à l’équivalent d’un zoom à 200 % (fenêtre de 1 280 × 800 vue à 640 × 400 pixels CSS) et au clavier à 1 280 × 800.
 
-- **En haut de l’écran**, une grande photo de jardin, mais le titre « Création et entretien de jardins » est coupé en deux par le bord de l’écran.
-- **Le numéro de téléphone** est dans une image, en bas de page : impossible de l’appeler d’un appui.
-- **La page « Réalisations »** défile de gauche à droite : la galerie est plus large que l’écran.
-- **Le formulaire** s’affiche, mais le bouton « Envoyer » reste caché sous le clavier.
+![Page d’accueil de LE FELLIC à 320 pixels : logo au casque de chantier, « Maître d’œuvre d’exécution & OPC », bouton orange « Parlons de votre projet », rien ne dépasse à droite.](/articles/site-responsive/lefellic-320.webp)
 
-À 320 pixels dans le mode Appareil, la galerie déborde aussi ; PageSpeed Insights signale des photos très lourdes.
+_LE FELLIC à 320 pixels de large, capture du 09/12/2026 : aucun défilement horizontal._
 
-Plutôt qu’un vague « le site marche mal sur mobile », elle envoie à son prestataire la liste des problèmes, avec les captures et le modèle de son téléphone. Le numéro, le titre et le formulaire se corrigent vite ; pour la galerie et les photos, le prestataire propose de reprendre la page « Réalisations ».
+![Page d’accueil de ce site à 320 pixels : bandeau bleu « Demander un devis », badge « Avis Google 5,0 », titre sur huit lignes et bouton rond d’e-mail en bas à droite.](/articles/site-responsive/williamdeazevedo-320.webp)
+
+_Ce site à 320 pixels de large, capture du 09/12/2026._
+
+| Contrôle | LE FELLIC | Ce site |
+| --- | --- | --- |
+| Performance mobile, médiane de 3 passages | 92 | 89 (88, 90, 89) |
+| Score Accessibilité Lighthouse | 100 | 96 |
+| Requêtes au chargement | 29 | 37 |
+| Débordement horizontal à 320 px et à 200 % | 0 px | 0 px |
+| Taille du texte courant | 16 px | 16 px |
+| Contraste du premier paragraphe | 14,85:1 | 5,88:1 (dates des articles : 5,43:1) |
+
+Les scores sont proches ; le contrôle manuel a trouvé sur mon site ce qu’ils ne disent pas :
+
+- **Un attribut mal placé** coûte les 4 points d’accessibilité : un intitulé `aria-label="Points clés"` posé sur un simple bloc sans rôle, que les lecteurs d’écran ne sont pas tenus d’annoncer.
+- **À 200 %**, rien ne déborde, mais le bouton flottant « Contact par e-mail » recouvre la fin de deux lignes du titre principal (zones de 17 × 38 et 17 × 47 pixels) : le chevauchement que vise RGAA 10.4. Le score ne le voit pas.
+- **Au clavier**, la première tabulation affiche « Aller au contenu principal », la deuxième atteint « Demander un devis », et les 15 premiers arrêts ont un contour visible de 2 pixels. Mais le bandeau cookies arrive en fin de parcours : 27 appuis sur Tab avant « Tout refuser ».
+
+![Page d’accueil de ce site à l’équivalent d’un zoom à 200 % : le titre occupe toute la largeur et le bouton rond d’e-mail, fixé en bas à droite, cache la fin d’une ligne du titre.](/articles/site-responsive/williamdeazevedo-zoom200.webp)
+
+_Ce site à l’équivalent d’un zoom à 200 %, capture du 09/12/2026 : le bouton d’e-mail, en bas à droite, masque la fin de la ligne « accessibles et »._
+
+Ces trois points sont notés pour correction : c’est la liste type à envoyer à un prestataire (page, écran, constat).
 
 ## Un site qui rassure aussi sur téléphone : parlons-en
 

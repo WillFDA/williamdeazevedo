@@ -130,6 +130,20 @@ J’ai appliqué cette méthode à williamdeazevedo.fr, mon propre site. Voici c
 
 **Deux leçons inattendues.** D’abord, la position moyenne sur mon propre nom paraissait mauvaise dans Search Console. En filtrant sur la France, le site était en réalité premier : des impressions venues d’autres pays faussaient la moyenne. Ensuite, côté IA, un test avec les noms des robots a montré que ceux de la recherche de ChatGPT, Claude et Perplexity accédaient bien au site, alors que les robots d’entraînement (GPTBot, ClaudeBot) étaient bloqués par le pare-feu de l’hébergeur. Ce n’est pas gênant pour être cité, mais c’est un réglage à connaître et à choisir en connaissance de cause. C’est exactement le genre de détail qu’un audit sert à faire remonter.
 
+### Le même contrôle, rejoué le 09/12/2026
+
+Le premier audit date de l’automne 2026 : ses corrections de redirections sont en ligne depuis le 08/10/2026. Relevé le 09/12/2026 vers 23 h 10 (UTC) : j’ai rejoué la partie qui se vérifie sans accès privé, avec `curl` (version 8.5.0), en appelant une fois chaque adresse du sitemap, l’une après l’autre.
+
+| Contrôle | Résultat relevé |
+| --- | --- |
+| `robots.txt` | Répond 200 (2 755 octets) ; `User-agent: *` puis `Allow: /` ; il déclare `Sitemap: https://williamdeazevedo.fr/sitemap-index.xml` |
+| Sitemap | L’index répond 200 et renvoie vers un seul fichier, qui liste 41 adresses |
+| Codes de réponse | 41 adresses en 200, aucune redirection |
+| Adresse inexistante (`/page-qui-n-existe-pas/`) | 404 |
+| Titles | 11 dépassent 60 caractères (le plus long : 78) ; aucun doublon |
+
+Trois constats. D’abord, la reprise des titles n’est pas finie : 11 sur 41 restent au-delà de 60 caractères, souvent parce que mon nom est ajouté à la fin. Ensuite, le `robots.txt` contient un bloc géré par Cloudflare, ajouté par l’hébergeur et non écrit à la main, qui interdit tout le site à 33 robots nommés : des robots d’IA comme `GPTBot`, `ClaudeBot` ou `Google-Extended`, mais aussi des moteurs comme `Baiduspider`. C’est cohérent avec le test des robots plus haut, mais ce bloc peut changer sans que je touche au site : un audit doit le relire. Enfin, le sitemap en ligne liste encore trois articles fusionnés depuis dans d’autres guides ; ils disparaîtront du sitemap à la prochaine mise en ligne, et leurs anciennes adresses redirigeront en 301.
+
 ## Audit gratuit, outil ou prestataire : quand payer
 
 | Option | Pour qui | Limite |

@@ -74,14 +74,14 @@ Google recommande des redirections « côté serveur » dès que c’est possi
 
 ### À partir de quoi : le plan de redirection
 
-Avant la mise en ligne, un bon prestataire établit un **plan de redirection** : un tableau qui associe chaque ancienne adresse à sa nouvelle. Google parle de « mappage » entre les adresses actuelles et le nouveau format. Voici à quoi il ressemble, pour un exemple fictif :
+Avant la mise en ligne, un bon prestataire établit un **plan de redirection** : un tableau qui associe chaque ancienne adresse à sa nouvelle. Google parle de « mappage » entre les adresses actuelles et le nouveau format. Voici celui de ce site, avec le code renvoyé par le site en ligne, relevé le 09/12/2026 :
 
-| Ancienne adresse | Nouvelle adresse | Redirection |
+| Ancienne adresse | Nouvelle adresse | Code relevé |
 | --- | --- | --- |
-| `/nos-travaux/` | `/realisations/` | 301 |
-| `/cuisine-sur-mesure-2019/` | `/realisations/cuisines/` | 301 |
-| `/contact.html` | `/contact/` | 301 |
-| `/promotion-printemps/` | Aucune page équivalente | Pas de redirection : page d’erreur claire |
+| `/blog` et `/blog/` (ancien blog) | `/articles/` | 301 |
+| `/blog/mon-premier-post` | `/articles/premier-side-project-motivai/` | 301 |
+| `/tarifs` et `/tarifs/` (page supprimée) | Section tarifs de l’accueil (`/#tarifs`) | 301 |
+| `/page-qui-n-existe-pas/` (adresse de test) | Aucune | 404 : page d’erreur, pas de renvoi |
 
 Il se construit à partir de la liste des pages existantes. Pour la nouvelle structure, voyez [l’arborescence d’un site web](/articles/arborescence-site-web/) : on décide d’abord des pages, puis on relie l’ancien au nouveau.
 
@@ -131,14 +131,29 @@ Plus longtemps qu’on ne le pense. Google recommande de conserver les redirecti
 
 Deux réflexes : **ne pas les supprimer lors d’un nettoyage**, car une redirection qui paraît inutile protège un lien posé par quelqu’un d’autre ; et **mettre à jour vos propres liens** (fiche Google, réseaux, signature, annuaires) pour ne pas dépendre du renvoi.
 
-## Un menuisier refait son site (cas inventé)
+## Relevé réel : les redirections de ce site le 09/12/2026
 
-Cas inventé pour l’illustration, sans lien avec un client réel : un menuisier fait refaire son site de six ans, avec de nouvelles pages et de nouvelles adresses. `/nos-travaux/` devient `/realisations/`, `/contact.html` devient `/contact/`.
+Voici le relevé de mon propre site, fait le 09/12/2026 vers 23 h 10 (UTC) avec l’outil en ligne de commande `curl` (version 8.5.0). Deux commandes par adresse : la première donne le premier code et sa destination, la seconde le code final et le nombre de sauts.
 
-- **Le problème** : le site est mis en ligne un vendredi, sans plan de redirection. Le lundi, le lien d’un annuaire et celui d’un devis envoyé la semaine précédente mènent à une erreur.
-- **Le contrôle** : le menuisier tape l’ancienne adresse de ses réalisations dans une fenêtre privée, voit une erreur 404 et réclame un plan de redirection.
-- **La correction** : le prestataire liste les 22 adresses de l’ancien site, associe chacune à sa nouvelle page et pose des redirections permanentes côté serveur ; les pages sans équivalent renvoient une page d’erreur claire.
-- **Le suivi** : le menuisier teste ses dix pages principales, met à jour ses liens, surveille la Search Console quelques semaines. Les redirections restent au moins un an.
+```sh
+curl -sS -o /dev/null -I -w '%{http_code} %{redirect_url}\n' http://www.williamdeazevedo.fr/
+curl -sS -o /dev/null -L -w '%{http_code} %{num_redirects} %{url_effective}\n' http://www.williamdeazevedo.fr/
+```
+
+| Adresse testée | Premier code | Arrivée | Sauts |
+| --- | --- | --- | --- |
+| `http://williamdeazevedo.fr/` | 301 | `https://williamdeazevedo.fr/` | 1 |
+| `http://www.williamdeazevedo.fr/` | 301 | `https://williamdeazevedo.fr/` | 1 |
+| `https://www.williamdeazevedo.fr/` | 301 | `https://williamdeazevedo.fr/` | 1 |
+| `https://williamdeazevedo.fr/about` | 301 | `https://williamdeazevedo.fr/about/` | 1 |
+| `https://williamdeazevedo.fr/about/` | 200 | La page elle-même | 0 |
+| `http://www.williamdeazevedo.fr/blog/mon-premier-post` | 301 | `https://williamdeazevedo.fr/articles/premier-side-project-motivai/` | 2 |
+
+Ce qu’on en lit :
+
+- **Une seule adresse officielle.** Les variantes en `http`, avec `www` ou les deux arrivent sur la même adresse, en un seul saut et en 301.
+- **La barre finale compte.** `/about` et `/about/` sont deux adresses distinctes. Sans règle, l’hébergeur renvoyait la première vers la seconde en redirection temporaire (307) ; la règle ajoutée renvoie un 301.
+- **Une chaîne de deux sauts existe.** Une ancienne adresse du blog tapée en `http` avec `www` passe d’abord par sa version `https` sans `www`, puis vers l’article. C’est sous le maximum de trois sauts suggéré par Google, mais ce n’est pas le saut unique idéal. Je la laisse visible ici : c’est le cas typique d’une chaîne qui se forme sans qu’on la remarque.
 
 ## Que demander à votre prestataire
 
