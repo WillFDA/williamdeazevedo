@@ -34,7 +34,7 @@ Un diagnostic doit permettre d’arbitrer, y compris en faveur d’une intervent
 | Outil non maintenu ou bloquant les besoins futurs | Remplacement du socle technique |
 | Plusieurs difficultés liées entre elles | Refonte globale après inventaire |
 
-Pour vérifier une difficulté d’usage, commencez par des tests simples : ouvrir les pages sur téléphone, envoyer un message et naviguer au clavier. Le guide pour [tester l’accessibilité d’un site web](/articles/tester-accessibilite-site-web/) donne un point de départ, sans remplacer un audit complet.
+Pour vérifier une difficulté d’usage, commencez par des tests simples : ouvrir les pages sur téléphone, envoyer un message et naviguer au clavier. Le guide pour [tester l’accessibilité d’un site web](/articles/site-responsive/) donne un point de départ, sans remplacer un audit complet.
 
 Une refonte graphique peut conserver les adresses et une grande partie des textes. Changer de CMS n’oblige pas non plus à supprimer toute l’arborescence. Chaque changement doit répondre à un besoin identifié.
 
@@ -74,9 +74,9 @@ Un [cahier des charges court](/articles/cahier-des-charges-site-internet/) perme
 
 Le contrat doit indiquer qui prépare la mise en ligne, teste les formulaires et contrôle les redirections. Prévoyez une sauvegarde adaptée au système et une procédure de retour arrière si un problème bloquant apparaît. Un retour arrière doit aussi tenir compte des données reçues après la bascule, plutôt que d’écraser aveuglément la nouvelle version.
 
-La [checklist de refonte SEO](/articles/refonte-seo/) détaille les contrôles de visibilité. Aucun prestataire sérieux ne devrait présenter une refonte comme la garantie de conserver chaque position dans Google. Le suivi sert à détecter les problèmes, pas à promettre une absence totale de fluctuations.
+La [checklist de refonte SEO](/articles/redirection-301/) détaille les contrôles de visibilité. Aucun prestataire sérieux ne devrait présenter une refonte comme la garantie de conserver chaque position dans Google. Le suivi sert à détecter les problèmes, pas à promettre une absence totale de fluctuations.
 
-Ajoutez enfin les [coûts de fonctionnement](/articles/cout-site-internet-par-mois/) du nouveau système. Pendant une transition, deux services d’hébergement ou plusieurs licences peuvent rester actifs. Fixez les conditions de leur arrêt pour éviter les doublons inutiles.
+Ajoutez enfin les [coûts de fonctionnement](/articles/hebergement-site-vitrine/) du nouveau système. Pendant une transition, deux services d’hébergement ou plusieurs licences peuvent rester actifs. Fixez les conditions de leur arrêt pour éviter les doublons inutiles.
 
 ## Comparer le travail livré, pas seulement la maquette
 
