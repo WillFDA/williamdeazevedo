@@ -3,13 +3,15 @@ import type { ServiceBentoVisual } from "@/data/serviceBento";
 import {
     getIllustrationScene,
     ILLUSTRATION_VIEW_BOX,
-    type IllustrationShape,
+    type IllustrationLayer,
 } from "./illustrations";
 
 /**
- * Illustration isométrique au trait d'une carte bento. Purement décorative :
- * la scène est calculée au build (voir illustrations.ts), sans JavaScript
- * côté client. Les couleurs viennent des variables `--bento-*` de la carte.
+ * Illustration isométrique au trait d'une carte bento, purement décorative.
+ * La scène est calculée au build (voir illustrations.ts) et animée en CSS.
+ * `ServicesBentoAnimations.astro` pose `is-seen` (entrée) et `is-playing`
+ * (boucles) quand l'illustration est à l'écran : sans JavaScript ou avec
+ * `prefers-reduced-motion`, l'image reste fixe et complète.
  */
 type Props = {
     class?: string;
@@ -18,23 +20,50 @@ type Props = {
 
 const { class: className, visual } = Astro.props as Props;
 const scene = getIllustrationScene(visual);
-const layers: { lift: boolean; shapes: IllustrationShape[] }[] = [
-    { lift: false, shapes: scene.base },
-    { lift: true, shapes: scene.lift },
-];
+
+const layerStyle = (layer: IllustrationLayer, index: number) => {
+    const { motion } = layer;
+    const vars = [`--enter-delay:${index * 90}ms`];
+    if (!motion) return vars.join(";");
+
+    vars.push(`--duration:${motion.duration}s`);
+    if ("delay" in motion && motion.delay)
+        vars.push(`--delay:${motion.delay}s`);
+    if (motion.kind === "float") vars.push(`--by:${motion.by}px`);
+    if (motion.kind === "travel")
+        vars.push(`--to-x:${motion.to[0]}px`, `--to-y:${motion.to[1]}px`);
+    if (motion.kind === "tour") {
+        const [first, second] = motion.stops;
+        vars.push(
+            `--stop-1-x:${first[0]}px`,
+            `--stop-1-y:${first[1]}px`,
+            `--stop-2-x:${second[0]}px`,
+            `--stop-2-y:${second[1]}px`,
+        );
+    }
+    return vars.join(";");
+};
 ---
 
 <svg
     aria-hidden="true"
     class:list={["bento-illustration", className]}
+    data-bento-illustration={visual}
     fill="none"
     focusable="false"
     viewBox={ILLUSTRATION_VIEW_BOX}
     xmlns="http://www.w3.org/2000/svg"
 >
     {
-        layers.map((layer) => (
-            <g class:list={[layer.lift && "bento-illustration-lift"]}>
+        scene.map((layer, index) => (
+            <g
+                class:list={[
+                    "bento-layer",
+                    layer.motion && `motion-${layer.motion.kind}`,
+                    layer.hover && "bento-layer-hover",
+                ]}
+                style={layerStyle(layer, index)}
+            >
                 {layer.shapes.map((shape) => {
                     if (shape.kind === "poly") {
                         return (
@@ -72,6 +101,10 @@ const layers: { lift: boolean; shapes: IllustrationShape[] }[] = [
 
 <style>
     .bento-illustration {
+        --bento-ink: var(--color-gray-900);
+        --bento-accent: var(--color-blue-500);
+        --bento-card: var(--color-white);
+        --bento-face: var(--color-gray-50);
         display: block;
         overflow: visible;
     }
@@ -84,19 +117,24 @@ const layers: { lift: boolean; shapes: IllustrationShape[] }[] = [
 
     .tone-line {
         stroke: var(--bento-ink);
-        stroke-opacity: 0.85;
+        stroke-opacity: 0.8;
     }
 
     .tone-dim {
         stroke: var(--bento-ink);
-        stroke-opacity: 0.32;
+        stroke-opacity: 0.28;
+    }
+
+    .tone-guide {
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.1;
     }
 
     .tone-dash {
         stroke: var(--bento-ink);
         stroke-dasharray: 1 4;
         stroke-linecap: round;
-        stroke-opacity: 0.5;
+        stroke-opacity: 0.55;
     }
 
     .tone-zone {
@@ -108,14 +146,22 @@ const layers: { lift: boolean; shapes: IllustrationShape[] }[] = [
     .tone-card {
         fill: var(--bento-card);
         stroke: var(--bento-ink);
-        stroke-opacity: 0.85;
-        transition: fill 300ms ease-out;
+        stroke-opacity: 0.8;
     }
 
     .tone-face {
-        fill: var(--bento-plate);
+        fill: var(--bento-face);
         stroke: var(--bento-ink);
         stroke-opacity: 0.45;
+    }
+
+    .tone-handle {
+        fill: var(--bento-card);
+        stroke: var(--bento-ink);
+    }
+
+    .tone-spark {
+        fill: var(--bento-accent);
     }
 
     .tone-solid {
@@ -124,23 +170,140 @@ const layers: { lift: boolean; shapes: IllustrationShape[] }[] = [
 
     .tone-soft {
         fill: var(--bento-ink);
-        fill-opacity: 0.16;
+        fill-opacity: 0.13;
     }
 
     .tone-accent {
         fill: var(--bento-accent);
         stroke: var(--bento-ink);
-        stroke-opacity: 0.85;
+        stroke-opacity: 0.8;
+    }
+
+    /* Image fixe : l'onde et les poignées mobiles n'existent qu'en mouvement. */
+    .motion-radar,
+    .motion-travel {
+        opacity: 0;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-        .bento-illustration-lift {
-            transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+        .bento-layer-hover {
+            transition: translate 500ms cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        :global(.bento-card:is(:hover, :focus-visible))
-            .bento-illustration-lift {
-            transform: translateY(-5px);
+        :global([data-bento-card]:is(:hover, :focus-visible))
+            .bento-layer-hover {
+            translate: 0 -4px;
+        }
+
+        .is-seen .bento-layer {
+            animation: bento-enter 700ms cubic-bezier(0.16, 1, 0.3, 1)
+                var(--enter-delay, 0ms) backwards;
+        }
+
+        .is-seen .motion-float {
+            animation:
+                bento-float var(--duration) ease-in-out var(--delay, 0s)
+                    infinite,
+                bento-enter 700ms cubic-bezier(0.16, 1, 0.3, 1)
+                    var(--enter-delay, 0ms) backwards;
+        }
+
+        .is-seen .motion-tour {
+            animation:
+                bento-tour var(--duration) cubic-bezier(0.65, 0, 0.35, 1) 1s
+                    infinite,
+                bento-enter 700ms cubic-bezier(0.16, 1, 0.3, 1)
+                    var(--enter-delay, 0ms) backwards;
+        }
+
+        .is-seen .motion-travel {
+            animation: bento-travel var(--duration)
+                cubic-bezier(0.65, 0, 0.35, 1) var(--delay, 0s) infinite;
+        }
+
+        .is-seen .motion-march {
+            animation:
+                bento-march var(--duration) linear infinite,
+                bento-enter 700ms cubic-bezier(0.16, 1, 0.3, 1)
+                    var(--enter-delay, 0ms) backwards;
+        }
+
+        .is-seen .motion-radar {
+            animation: bento-radar var(--duration) ease-out var(--delay, 0s)
+                infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .bento-illustration:not(.is-playing) .bento-layer {
+            animation-play-state: paused;
+        }
+    }
+
+    @keyframes bento-enter {
+        from {
+            opacity: 0;
+            translate: 0 -12px;
+        }
+    }
+
+    @keyframes bento-float {
+        50% {
+            transform: translateY(var(--by));
+        }
+    }
+
+    @keyframes bento-tour {
+        0%,
+        16% {
+            transform: translate(0, 0);
+        }
+        33%,
+        50% {
+            transform: translate(var(--stop-1-x), var(--stop-1-y));
+        }
+        66%,
+        83% {
+            transform: translate(var(--stop-2-x), var(--stop-2-y));
+        }
+        100% {
+            transform: translate(0, 0);
+        }
+    }
+
+    @keyframes bento-travel {
+        0% {
+            opacity: 0;
+            transform: translate(0, 0);
+        }
+        12% {
+            opacity: 1;
+        }
+        70% {
+            opacity: 1;
+        }
+        85%,
+        100% {
+            opacity: 0;
+            transform: translate(var(--to-x), var(--to-y));
+        }
+    }
+
+    @keyframes bento-march {
+        to {
+            stroke-dashoffset: -70;
+        }
+    }
+
+    @keyframes bento-radar {
+        0% {
+            opacity: 0.5;
+            transform: scale(0.1);
+        }
+        70%,
+        100% {
+            opacity: 0;
+            transform: scale(1);
         }
     }
 </style>

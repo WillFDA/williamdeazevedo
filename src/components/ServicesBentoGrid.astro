@@ -1,21 +1,18 @@
 ---
 import { servicesOverviewBentoItems } from "@/data/serviceBento";
 import ServiceBentoCard from "./bento/ServiceBentoCard.astro";
+import ServicesBentoAnimations from "./bento/ServicesBentoAnimations.astro";
 
-// Sur 6 colonnes à partir de `lg` : 4 + 2, 2 + 4, 3 + 3.
-const spanClasses = [
-    "lg:col-span-4",
-    "lg:col-span-2",
-    "lg:col-span-2",
-    "lg:col-span-4",
-    "lg:col-span-3",
-    "lg:col-span-3",
-];
-const wideSpan = "lg:col-span-4";
+const items = servicesOverviewBentoItems;
+const featureItem = items[0];
+const secondaryItems = items.slice(1, 4);
+const wideItem = secondaryItems[0];
+const smallItems = secondaryItems.slice(1);
+const supportItems = items.slice(4);
 ---
 
 <section
-    class="mx-auto w-full max-w-7xl sm:px-8"
+    class="mx-auto w-full max-w-7xl px-4 sm:px-8"
     aria-labelledby="services-bento-title"
     data-services-bento
 >
@@ -23,16 +20,46 @@ const wideSpan = "lg:col-span-4";
         Ce que je peux prendre en charge
     </h2>
 
-    <div class="bento-plate mt-8 grid md:mt-10 md:grid-cols-2 lg:grid-cols-6">
+    <div
+        class="mx-auto mt-8 grid max-w-7xl items-stretch gap-5 md:mt-10 lg:grid-cols-[0.82fr_1.18fr]"
+    >
+        <ServiceBentoCard
+            delay={0.12}
+            item={featureItem}
+            variant={featureItem.variant}
+        />
+
+        <div class="grid gap-5">
+            <ServiceBentoCard
+                delay={0.2}
+                item={wideItem}
+                variant={wideItem.variant}
+            />
+
+            <div class="grid gap-5 md:grid-cols-2">
+                {
+                    smallItems.map((item, index) => (
+                        <ServiceBentoCard
+                            delay={0.28 + index * 0.08}
+                            item={item}
+                            variant={item.variant}
+                        />
+                    ))
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="mx-auto mt-5 grid max-w-7xl gap-5 lg:grid-cols-2">
         {
-            servicesOverviewBentoItems.map((item, index) => (
+            supportItems.map((item, index) => (
                 <ServiceBentoCard
-                    class={spanClasses[index]}
-                    delay={0.12 + index * 0.08}
+                    delay={0.36 + index * 0.08}
                     item={item}
-                    layout={spanClasses[index] === wideSpan ? "wide" : "stack"}
+                    variant={item.variant}
                 />
             ))
         }
     </div>
+    <ServicesBentoAnimations />
 </section>
