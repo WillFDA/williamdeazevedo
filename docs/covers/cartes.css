@@ -1,0 +1,177 @@
+/* Gabarit commun des couvertures « cartes » (1600×900). Voir README.md. */
+@font-face {
+  font-family: Geist;
+  src: url("../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html,
+body {
+  width: 1600px;
+  height: 900px;
+  overflow: hidden;
+}
+body {
+  background: #e8ecef;
+  font-family: Geist, Inter, system-ui, sans-serif;
+  color: #111827;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  -webkit-font-smoothing: antialiased;
+}
+.card {
+  width: 372px;
+  height: 620px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 14px 14px 0;
+  box-shadow:
+    0 18px 40px rgba(17, 24, 39, 0.08),
+    0 2px 6px rgba(17, 24, 39, 0.04);
+}
+.card.wide {
+  width: 572px;
+}
+.panel {
+  height: 470px;
+  background: #f3f4f6;
+  border-radius: 20px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  overflow: hidden;
+}
+.box {
+  background: #fff;
+  border: 1px solid #e3e6eb;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+}
+.head {
+  padding: 14px 14px 12px;
+  font-size: 15px;
+  color: #6b7280;
+}
+.head::after {
+  content: "";
+  display: block;
+  height: 7px;
+  margin-top: 10px;
+  border-radius: 4px;
+  background: #e5e7eb;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 47px;
+  padding: 0 14px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #1f2937;
+}
+.row b {
+  margin-left: auto;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #2563eb;
+}
+.row.total {
+  background: #eef3ff;
+  border-color: #d5e1ff;
+  color: #1d4ed8;
+}
+.tick,
+.warn {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #dcf5e6;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.tick::before {
+  content: "";
+  width: 10px;
+  height: 5px;
+  margin-top: -2px;
+  border-left: 2px solid #16a34a;
+  border-bottom: 2px solid #16a34a;
+  transform: rotate(-45deg);
+}
+.warn {
+  background: #fef3c7;
+  color: #d97706;
+  font-size: 14px;
+  font-weight: 800;
+}
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 24px 16px 0;
+}
+.legend .icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+}
+.legend .icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.legend h2 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+p.legend {
+  padding-top: 12px;
+  font-size: 21px;
+  color: #6b7280;
+}
+.blue {
+  background: linear-gradient(180deg, #4b8cff, #2d6cf0);
+}
+.pink {
+  background: linear-gradient(180deg, #f25aa7, #e8368d);
+}
+.green {
+  background: linear-gradient(180deg, #34c764, #1eb253);
+}
+.purple {
+  background: linear-gradient(180deg, #9d6cff, #8653f5);
+}
+
+/* Capture d’un site réel dans le panneau (exemples-sites-vitrines). */
+.panel.shot {
+  position: relative;
+  padding: 0;
+  border: 1px solid #e3e6eb;
+}
+/* Captures 1920×1080 dont la fenêtre commence en (194, 105) : réduites de
+   moitié et décalées pour que la fenêtre parte du coin du panneau. */
+.panel.shot img {
+  position: absolute;
+  left: -73px;
+  top: -24px;
+  width: 960px;
+  height: 540px;
+}
