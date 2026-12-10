@@ -25,6 +25,7 @@
     "animejs": "^4.5.0",
     "astro": "^7.3.5",
     "embla-carousel": "^8.6.0",
+    "motion": "^15.0.2",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {

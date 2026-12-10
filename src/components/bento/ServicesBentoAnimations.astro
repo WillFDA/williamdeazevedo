@@ -1,35 +1,12 @@
 <script>
     /**
-     * Les illustrations des bento sont animées en CSS (BentoIllustration.astro).
-     * Ce script ne fait que les mettre en marche quand elles sont à l'écran :
-     * `is-seen` déclenche l'entrée une fois, `is-playing` laisse tourner les
-     * boucles tant que l'illustration est visible.
+     * Anime les illustrations des bento avec Motion
+     * (voir src/scripts/animations/bento/).
      */
-    let observer: IntersectionObserver | undefined;
-
-    const cleanupServicesBentoAnimations = () => {
-        observer?.disconnect();
-        observer = undefined;
-    };
-
-    const initServicesBentoAnimations = () => {
-        cleanupServicesBentoAnimations();
-        if (!("IntersectionObserver" in window)) return;
-
-        observer = new IntersectionObserver(
-            (entries) => {
-                for (const { isIntersecting, target } of entries) {
-                    if (isIntersecting) target.classList.add("is-seen");
-                    target.classList.toggle("is-playing", isIntersecting);
-                }
-            },
-            { rootMargin: "48px 0px" },
-        );
-
-        document
-            .querySelectorAll("[data-bento-illustration]")
-            .forEach((illustration) => observer?.observe(illustration));
-    };
+    import {
+        cleanupServicesBentoAnimations,
+        initServicesBentoAnimations,
+    } from "@/scripts/animations/bento";
 
     const servicesBentoWindow = window as Window & {
         __wuiServicesBentoReady?: boolean;
