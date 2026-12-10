@@ -166,22 +166,22 @@ D’après l’aide de Gmail, un message non vérifié n’est pas forcément du
 
 Si vous préférez un contrôle par nom de domaine, Google propose aussi un outil gratuit, [Check MX](https://toolbox.googleapps.com/apps/checkmx/) : vous saisissez votre domaine, il interroge vos réglages et signale ce qui manque. Montrez le résultat à votre prestataire, il saura le lire.
 
-## Exemple réel : mon propre domaine, avant et après
+## Protéger aussi un nom de domaine sans boîte e-mail
 
-Le nom de domaine de ce site ne sert pas à l’e-mail : aucune boîte n’y est rattachée. En préparant cet article, j’ai regardé ce qu’il annonçait aux messageries. Réponse : rien. Et « rien » n’est pas une protection : sans consigne, quelqu’un peut envoyer des messages qui affichent ce nom.
+Vous avez peut-être un second nom de domaine réservé pour protéger votre marque (par exemple le `.com` en plus du `.fr`), ou gardé d’une ancienne activité, sans aucune boîte rattachée. Ne rien configurer dans sa zone DNS n’est pas une protection : sans consigne, quelqu’un peut envoyer des e-mails frauduleux qui affichent ce nom.
 
-Le guide du gouvernement britannique sur les domaines sans e-mail recommande quatre réglages. Je les ai fait ajouter le 10/12/2026.
+Quatre réglages DNS suffisent à déclarer explicitement qu’un domaine n’envoie et ne reçoit aucun message :
 
-| Réglage                | Le 09/12/2026 → le 10/12/2026             |
-| ---------------------- | ----------------------------------------- |
-| Qui reçoit (MX)        | Rien → « Personne »                       |
-| Qui peut envoyer (SPF) | Rien → « Aucun serveur »                  |
-| Signature (DKIM)       | Rien → clé vide, aucune signature valable |
-| Consigne (DMARC)       | Rien → « Rejeter »                        |
+| Réglage              | Valeur pour un domaine sans e-mail        |
+| -------------------- | ----------------------------------------- |
+| Réception (MX)       | Aucun serveur de réception                |
+| Envoi autorisé (SPF) | Aucun serveur autorisé                    |
+| Signature (DKIM)     | Clé vide (aucune signature valable)       |
+| Consigne (DMARC)     | Rejeter tout message qui imite le domaine |
 
-Résultat : une messagerie qui reçoit un message au nom de ce domaine sait désormais qu’il est faux, et qu’elle doit le refuser. Le jour où une adresse à ce nom sera créée, les réglages du fournisseur de messagerie remplaceront ceux-ci.
+Ainsi, toute messagerie qui reçoit un e-mail au nom de ce domaine sait immédiatement qu’il est faux et doit le refuser. Le jour où une boîte est finalement créée sur ce domaine, les réglages du fournisseur de messagerie remplacent simplement ceux-ci.
 
-Ce que vous pouvez en retenir pour le vôtre : un domaine sans boîte e-mail se protège aussi. Vous en avez peut-être un, réservé pour protéger votre marque ou gardé d’une ancienne activité. Le réglage prend quelques minutes à la personne qui gère votre zone DNS. Demandez-lui : **« Mes domaines sans e-mail sont-ils protégés contre l’usurpation ? »**
+La mise en place prend quelques minutes à la personne qui gère votre zone DNS. Demandez-lui : **« Mes noms de domaine sans e-mail sont-ils protégés contre l’usurpation ? »**
 
 ## Votre site et votre adresse pro : parlons-en
 
