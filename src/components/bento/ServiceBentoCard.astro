@@ -2,127 +2,149 @@
 import FadeReveal from "@/components/animations/FadeReveal.astro";
 import ArrowUpRight from "@/components/icons/nucleo/arrow-up-right-fill.svg";
 import WaveIcon from "@/components/ui/WaveIcon.astro";
-import type {
-    ServiceBentoItem,
-    ServiceBentoVariant,
-} from "@/data/serviceBento";
-import BentoVisualArtisan from "./BentoVisualArtisan.astro";
-import BentoVisualFrontend from "./BentoVisualFrontend.astro";
-import BentoVisualProfessional from "./BentoVisualProfessional.astro";
-import BentoVisualRefonte from "./BentoVisualRefonte.astro";
-import BentoVisualSeo from "./BentoVisualSeo.astro";
-import BentoVisualVitrine from "./BentoVisualVitrine.astro";
+import type { ServiceBentoItem } from "@/data/serviceBento";
+import BentoIllustration from "./BentoIllustration.astro";
 
+/**
+ * Carte d'un bento services : titre, illustration au trait, description puis
+ * puces. À poser dans un `.bento-plate` (voir global.css), qui fournit le fond
+ * sombre, les gouttières et les variables `--bento-*`.
+ */
 type Props = {
     class?: string;
     delay?: number;
-    eyebrow?: string;
     item: ServiceBentoItem;
-    variant?: ServiceBentoVariant;
+    /** wide : à partir de `lg`, texte à gauche et illustration à droite. */
+    layout?: "stack" | "wide";
 };
 
 const {
     class: className,
     delay = 0,
-    eyebrow,
     item,
-    variant = "related",
+    layout = "stack",
 } = Astro.props as Props;
-
-const cardClasses: Record<ServiceBentoVariant, string> = {
-    feature: "lg:min-h-[640px]",
-    related: "min-h-[340px] lg:min-h-[360px]",
-    relatedCompact: "min-h-[300px] lg:min-h-[260px]",
-    relatedFeature: "min-h-[360px] xl:min-h-[540px]",
-    small: "lg:min-h-[320px]",
-    support: "lg:min-h-[370px]",
-    wide: "lg:min-h-[300px]",
-};
-
-const visualClasses: Record<ServiceBentoVariant, string> = {
-    feature: "h-[26rem] lg:h-[27.5rem]",
-    related: "h-44 sm:h-48",
-    relatedCompact: "h-40 lg:h-36",
-    relatedFeature: "h-48 sm:h-56 xl:h-[21rem]",
-    small: "h-40",
-    support: "h-56",
-    wide: "h-32 sm:h-36",
-};
-
-const sceneScaleClasses: Record<ServiceBentoVariant, string> = {
-    feature: "lg:[--bento-vitrine-boost:1.16]",
-    related: "[--bento-scene-scale:0.78] sm:[--bento-scene-scale:0.85]",
-    relatedCompact: "[--bento-scene-scale:0.7] lg:[--bento-scene-scale:0.62]",
-    relatedFeature:
-        "[--bento-scene-scale:0.78] sm:[--bento-scene-scale:0.9] xl:[--bento-scene-scale:1.12]",
-    small: "",
-    support: "",
-    wide: "",
-};
-
-const descriptionWidthClasses: Record<ServiceBentoVariant, string> = {
-    feature: "max-w-md",
-    related: "max-w-lg",
-    relatedCompact: "max-w-lg",
-    relatedFeature: "max-w-xl",
-    small: "max-w-lg",
-    support: "max-w-xl",
-    wide: "max-w-lg",
-};
-const descriptionClasses = descriptionWidthClasses[variant];
+const isWide = layout === "wide";
 ---
 
 <FadeReveal class={["flex", className].filter(Boolean).join(" ")} delay={delay}>
     <a
         class:list={[
-            "group relative flex w-full flex-col overflow-hidden rounded-4xl border-[0.5px] border-[#ECEDF1] bg-white text-gray-900 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500",
-            cardClasses[variant],
+            "bento-card group relative flex w-full flex-col overflow-hidden p-5 no-underline sm:p-6",
+            isWide &&
+                "lg:grid lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-6",
         ]}
         href={item.href}
     >
-        <div
+        <svg
             aria-hidden="true"
+            class="bento-card-guides pointer-events-none absolute inset-0 size-full"
+            focusable="false"
+            preserveAspectRatio="xMidYMid slice"
+            viewBox="0 0 800 500"
+        >
+            <path d="M-40 150 760 -250M-40 330 840 -110M-40 510 840 70M160 590 840 250M-40 -30 840 410M-40 150 760 550M-40 330 400 550M300 -40 840 230" />
+        </svg>
+
+        <h3
             class:list={[
-                "relative m-1 shrink-0 overflow-hidden rounded-3xl bg-surface-muted",
-                visualClasses[variant],
-                sceneScaleClasses[variant],
+                "bento-card-title relative inline-flex items-start gap-2 text-lg leading-6 font-semibold tracking-tight",
+                isWide && "lg:col-start-1 lg:row-start-1",
             ]}
         >
-            {item.visual === "artisan" && <BentoVisualArtisan />}
-            {item.visual === "frontend" && <BentoVisualFrontend />}
-            {item.visual === "professional" && <BentoVisualProfessional />}
-            {item.visual === "refonte" && <BentoVisualRefonte />}
-            {item.visual === "seo" && <BentoVisualSeo />}
-            {item.visual === "vitrine" && <BentoVisualVitrine />}
-        </div>
-
-        <div class="relative z-10 flex flex-1 flex-col px-6 pt-6 pb-6 sm:px-7">
-            {
-                eyebrow && (
-                    <p class="mb-3 text-xs font-normal uppercase tracking-widest text-gray-600">
-                        {eyebrow}
-                    </p>
-                )
-            }
-            <h3 class="inline-flex items-start gap-2 text-xl font-normal leading-tight text-gray-900">
-                {item.title}
-                <WaveIcon
-                    class="mt-1.5 text-gray-400 transition-colors duration-300 ease-out group-hover:text-gray-900 group-focus-visible:text-gray-900"
-                    direction="up-right"
-                    style="--wui-wave-icon-size: 0.75rem;"
-                    trigger="parent"
-                >
-                    <ArrowUpRight class="size-full" aria-hidden="true" />
-                </WaveIcon>
-            </h3>
-            <p
-                class:list={[
-                    "mt-4 text-sm font-light leading-relaxed text-gray-600",
-                    descriptionClasses,
-                ]}
+            {item.title}
+            <WaveIcon
+                class="bento-card-arrow mt-1.5"
+                direction="up-right"
+                style="--wui-wave-icon-size: 0.75rem;"
+                trigger="parent"
             >
+                <ArrowUpRight class="size-full" aria-hidden="true" />
+            </WaveIcon>
+        </h3>
+
+        <BentoIllustration
+            class:list={[
+                "relative mx-auto w-full max-w-[26rem]",
+                isWide &&
+                    "lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-[30rem] lg:self-center",
+            ]}
+            visual={item.visual}
+        />
+
+        <div
+            class:list={[
+                "relative mt-auto",
+                isWide && "lg:col-start-1 lg:row-start-2 lg:self-end",
+            ]}
+        >
+            <p class="bento-card-description max-w-xl pt-2 text-sm leading-[1.6]">
                 {item.description}
             </p>
+            {
+                item.tags.length > 0 && (
+                    <ul class="mt-5 flex list-none flex-wrap gap-x-1.5 gap-y-2 p-0" aria-label="Inclus">
+                        {item.tags.map((tag) => (
+                            <li class="bento-chip">{tag}</li>
+                        ))}
+                    </ul>
+                )
+            }
         </div>
     </a>
 </FadeReveal>
+
+<style>
+    .bento-card {
+        background-color: var(--bento-card);
+        color: var(--bento-ink);
+        transition: background-color 300ms ease-out;
+    }
+
+    .bento-card:is(:hover, :focus-visible) {
+        --bento-card: var(--bento-card-hover);
+    }
+
+    .bento-card:focus-visible {
+        outline: 2px solid var(--bento-focus);
+        outline-offset: 3px;
+    }
+
+    .bento-card-guides path {
+        fill: none;
+        stroke: var(--bento-ink);
+        stroke-dasharray: 1 6;
+        stroke-linecap: round;
+        stroke-opacity: 0.2;
+        stroke-width: 1;
+        vector-effect: non-scaling-stroke;
+    }
+
+    .bento-card-title {
+        color: var(--bento-ink);
+    }
+
+    .bento-card-arrow {
+        color: var(--bento-muted);
+        transition: color 300ms ease-out;
+    }
+
+    .bento-card:is(:hover, :focus-visible) .bento-card-arrow {
+        color: var(--bento-ink);
+    }
+
+    .bento-card-description {
+        color: var(--bento-muted);
+    }
+
+    .bento-chip {
+        background-color: var(--bento-chip);
+        color: var(--bento-ink);
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        padding: 0.5rem 0.75rem;
+        text-transform: uppercase;
+    }
+</style>

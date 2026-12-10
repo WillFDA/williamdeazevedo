@@ -336,6 +336,29 @@ body {
       transition: none;
     }
   }
+
+  /* Bento services : plaque sombre à angles droits, les cartes sont séparées
+     par des gouttières. Les variables servent aux cartes et illustrations. */
+  .bento-plate {
+    --bento-accent: var(--color-blue-400);
+    --bento-card: var(--color-coffee-300);
+    --bento-card-hover: #283142;
+    --bento-chip: var(--color-coffee-700);
+    --bento-focus: var(--color-blue-300);
+    --bento-ink: var(--color-gray-50);
+    --bento-muted: var(--color-gray-400);
+    --bento-plate: var(--color-coffee-700);
+    background-color: var(--bento-plate);
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .bento-plate {
+      gap: 1.25rem;
+      padding: 1.25rem;
+    }
+  }
 }
 
 * {

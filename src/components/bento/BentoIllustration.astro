@@ -1,0 +1,146 @@
+---
+import type { ServiceBentoVisual } from "@/data/serviceBento";
+import {
+    getIllustrationScene,
+    ILLUSTRATION_VIEW_BOX,
+    type IllustrationShape,
+} from "./illustrations";
+
+/**
+ * Illustration isométrique au trait d'une carte bento. Purement décorative :
+ * la scène est calculée au build (voir illustrations.ts), sans JavaScript
+ * côté client. Les couleurs viennent des variables `--bento-*` de la carte.
+ */
+type Props = {
+    class?: string;
+    visual: ServiceBentoVisual;
+};
+
+const { class: className, visual } = Astro.props as Props;
+const scene = getIllustrationScene(visual);
+const layers: { lift: boolean; shapes: IllustrationShape[] }[] = [
+    { lift: false, shapes: scene.base },
+    { lift: true, shapes: scene.lift },
+];
+---
+
+<svg
+    aria-hidden="true"
+    class:list={["bento-illustration", className]}
+    fill="none"
+    focusable="false"
+    viewBox={ILLUSTRATION_VIEW_BOX}
+    xmlns="http://www.w3.org/2000/svg"
+>
+    {
+        layers.map((layer) => (
+            <g class:list={[layer.lift && "bento-illustration-lift"]}>
+                {layer.shapes.map((shape) => {
+                    if (shape.kind === "poly") {
+                        return (
+                            <polygon
+                                class={`tone-${shape.tone}`}
+                                points={shape.points}
+                            />
+                        );
+                    }
+                    if (shape.kind === "line") {
+                        return (
+                            <line
+                                class={`tone-${shape.tone}`}
+                                x1={shape.x1}
+                                x2={shape.x2}
+                                y1={shape.y1}
+                                y2={shape.y2}
+                            />
+                        );
+                    }
+                    return (
+                        <ellipse
+                            class={`tone-${shape.tone}`}
+                            cx={shape.cx}
+                            cy={shape.cy}
+                            rx={shape.rx}
+                            ry={shape.ry}
+                        />
+                    );
+                })}
+            </g>
+        ))
+    }
+</svg>
+
+<style>
+    .bento-illustration {
+        display: block;
+        overflow: visible;
+    }
+
+    .bento-illustration :is(polygon, line, ellipse) {
+        stroke-linejoin: round;
+        stroke-width: 1;
+        vector-effect: non-scaling-stroke;
+    }
+
+    .tone-line {
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.85;
+    }
+
+    .tone-dim {
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.32;
+    }
+
+    .tone-dash {
+        stroke: var(--bento-ink);
+        stroke-dasharray: 1 4;
+        stroke-linecap: round;
+        stroke-opacity: 0.5;
+    }
+
+    .tone-zone {
+        stroke: var(--bento-accent);
+        stroke-dasharray: 3 4;
+        stroke-linecap: round;
+    }
+
+    .tone-card {
+        fill: var(--bento-card);
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.85;
+        transition: fill 300ms ease-out;
+    }
+
+    .tone-face {
+        fill: var(--bento-plate);
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.45;
+    }
+
+    .tone-solid {
+        fill: var(--bento-ink);
+    }
+
+    .tone-soft {
+        fill: var(--bento-ink);
+        fill-opacity: 0.16;
+    }
+
+    .tone-accent {
+        fill: var(--bento-accent);
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.85;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .bento-illustration-lift {
+            transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        :global(.bento-card:is(:hover, :focus-visible))
+            .bento-illustration-lift {
+            transform: translateY(-5px);
+        }
+    }
+</style>
