@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import nodePath from "node:path";
 
 const { resolve } = nodePath;
@@ -189,6 +189,25 @@ for (const slug of slugs) {
   evidence.push({ slug, status: "published", words, coverBytes: cover.length });
 }
 assert.equal(new Set(evidence.map((entry) => entry.slug)).size, slugs.length);
+
+// Every article, drafts included: the cover must exist and hold a real image.
+// A flat 1600×900 placeholder weighs under 3 kB; real covers weigh 20 kB or more.
+const minCoverBytes = 5000;
+for (const file of readdirSync(resolve(root, "src/content/articles"))) {
+  if (!/\.mdx?$/.test(file)) continue;
+  const frontmatter =
+    read(`src/content/articles/${file}`).match(/^---[\s\S]*?---/)?.[0] ?? "";
+  const src = frontmatter.match(/^image:\s*\n\s+src:\s*"(?<src>[^"]+)"/m)
+    ?.groups.src;
+  assert.ok(src, `${file}: missing image.src`);
+  const coverPath = resolve(root, `public${src}`);
+  assert.ok(existsSync(coverPath), `${file}: cover file missing (${src})`);
+  const bytes = statSync(coverPath).size;
+  assert.ok(
+    bytes >= minCoverBytes,
+    `${file}: cover looks empty (${src}, ${bytes} bytes)`
+  );
+}
 
 // [slug, component, marker, pubDate, updatedDate (undefined = none)]
 const enrichments = [
