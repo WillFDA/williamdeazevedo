@@ -8,21 +8,14 @@ const { resolve } = nodePath;
 // Articles marked `draft: true` must stay out of the build; the others are checked.
 const slugs = [
   "prix-site-vitrine",
-  "cout-site-internet-par-mois",
   "prix-refonte-site-internet",
-  "refonte-seo",
   "cahier-des-charges-site-internet",
   "exemples-sites-vitrines",
-  "site-internet-artisan-contenus",
-  "creer-site-internet-ia",
-  "tester-accessibilite-site-web",
-  "referencement-chatgpt",
   "mentions-legales-site-internet-professionnel",
   "fiche-google-my-business-artisan",
   "widget-avis-google",
   "changer-prestataire-web",
   "audit-seo",
-  "landing-page",
   "choisir-developpeur-web",
   "application-metier-sur-mesure-btp",
   "maintenance-site-web",
@@ -31,7 +24,6 @@ const slugs = [
   "maquette-site-web",
   "rgpd-formulaire-de-contact",
   "seo-local",
-  "site-non-securise",
   "site-pas-sur-google",
   "site-responsive",
   "adresse-mail-professionnelle",
@@ -198,16 +190,32 @@ for (const slug of slugs) {
 }
 assert.equal(new Set(evidence.map((entry) => entry.slug)).size, slugs.length);
 
+// [slug, component, marker, pubDate, updatedDate (undefined = none)]
 const enrichments = [
-  ["prix-site-vitrine", "IdentityScope", "identity-scope"],
+  [
+    "prix-site-vitrine",
+    "IdentityScope",
+    "identity-scope",
+    "2026-09-16",
+    "2026-09-17",
+  ],
   [
     "cahier-des-charges-site-internet",
     "PreparationChecklist",
     "preparation-checklist",
+    "2026-09-16",
+    "2026-09-17",
   ],
-  ["exemples-sites-vitrines", "PersistancePartner", "persistance-partner"],
+  // Published with #173: publication date is the day of the PR.
+  [
+    "exemples-sites-vitrines",
+    "PersistancePartner",
+    "persistance-partner",
+    "2026-12-09",
+    undefined,
+  ],
 ];
-for (const [slug, component, marker] of enrichments) {
+for (const [slug, component, marker, publication, updated] of enrichments) {
   if (drafts.has(slug)) continue;
   assert.ok(
     existsSync(resolve(root, `src/components/articles/${component}.astro`)),
@@ -224,13 +232,20 @@ for (const [slug, component, marker] of enrichments) {
   );
   const source = read(`src/content/articles/${slug}.mdx`);
   assert.ok(
-    source.includes("pubDate: 2026-09-16"),
-    `${slug}: original publication date`
+    source.includes(`pubDate: ${publication}`),
+    `${slug}: publication date`
   );
-  assert.ok(
-    source.includes("updatedDate: 2026-09-17"),
-    `${slug}: enrichment date`
+  assert.equal(
+    /^updatedDate:/m.test(source),
+    updated !== undefined,
+    `${slug}: updatedDate presence`
   );
+  if (updated) {
+    assert.ok(
+      source.includes(`updatedDate: ${updated}`),
+      `${slug}: enrichment date`
+    );
+  }
 }
 if (!drafts.has("prix-site-vitrine")) {
   const price = read("dist/articles/prix-site-vitrine/index.html");
@@ -284,7 +299,63 @@ if (!drafts.has("exemples-sites-vitrines")) {
     "examples: honest image caption"
   );
 }
+// Articles merged or deleted by #173. Published ones keep a permanent
+// redirect (with and without trailing slash) to the article that absorbed them;
+// drafts never had a URL.
+const removed = [
+  ["tester-accessibilite-site-web", "site-responsive"],
+  ["landing-page", "site-one-page"],
+  ["site-non-securise", "maintenance-site-web"],
+  ["refonte-seo"],
+  ["site-internet-artisan-contenus"],
+  ["cout-site-internet-par-mois"],
+  ["creer-site-internet-ia"],
+  ["referencement-chatgpt"],
+];
+const redirects = read("public/_redirects")
+  .split("\n")
+  .map((line) => line.trim().split(/\s+/))
+  .filter(([from]) => from && !from.startsWith("#"));
+for (const [slug, target] of removed) {
+  const path = `/articles/${slug}/`;
+  for (const extension of ["md", "mdx"]) {
+    assert.ok(
+      !existsSync(resolve(root, `src/content/articles/${slug}.${extension}`)),
+      `${slug}: removed article still has a source`
+    );
+  }
+  assert.ok(
+    !existsSync(resolve(root, `dist${path}`)),
+    `${slug}: removed article still built`
+  );
+  assert.ok(!listing.includes(`href="${path}"`), `${slug}: removed but listed`);
+  assert.ok(
+    !sitemap.includes(`https://williamdeazevedo.fr${path}`),
+    `${slug}: removed but in sitemap`
+  );
+  if (!target) continue;
+  for (const from of [path, path.slice(0, -1)]) {
+    assert.ok(
+      redirects.some(
+        ([source, destination, status]) =>
+          source === from &&
+          destination.startsWith(`/articles/${target}/`) &&
+          status === "301"
+      ),
+      `${slug}: missing 301 ${from} -> /articles/${target}/`
+    );
+  }
+  for (const [source, destination] of redirects) {
+    if (!source.startsWith(path.slice(0, -1)) || !destination.includes("#"))
+      continue;
+    const anchor = decodeURIComponent(destination.split("#")[1]);
+    assert.ok(
+      read(`dist/articles/${target}/index.html`).includes(`id="${anchor}"`),
+      `${slug}: redirect anchor #${anchor} missing in ${target}`
+    );
+  }
+}
 console.table(evidence);
 console.log(
-  `PASS: ${slugs.length - drafts.size} published article(s) checked (unique MD/MDX sources, listing, sitemap, canonical, schemas, OG covers, local links, enrichments) and ${drafts.size} draft(s) kept out of the build.`
+  `PASS: ${slugs.length - drafts.size} published article(s) checked (unique MD/MDX sources, listing, sitemap, canonical, schemas, OG covers, local links, enrichments) and ${drafts.size} draft(s) kept out of the build; ${removed.length} removed article(s) absent, with their 301 redirects.`
 );

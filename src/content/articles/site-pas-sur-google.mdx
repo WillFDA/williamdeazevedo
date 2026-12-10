@@ -6,7 +6,6 @@ image:
   src: "/articles/site-pas-sur-google/cover.webp"
   alt: "Le diagnostic en quatre cartes : la recherche site: dans Google, l’inspection d’URL dans Search Console, les blocages techniques à vérifier, et les liens qui mènent Google jusqu’à vos pages."
 pubDate: 2026-10-20
-updatedDate: 2026-11-12
 author: "William De Azevedo"
 draft: false
 tags: ["SEO", "indexation", "Search Console", "tpe"]
@@ -16,7 +15,7 @@ import PreparationChecklist from "../../components/articles/PreparationChecklist
 
 **Si votre site n’apparaît pas sur Google, c’est le plus souvent pour l’une de ces raisons : Google ne connaît pas encore la page (site récent, pas de sitemap, peu de liens vers elle), un réglage technique la bloque (balise `noindex`, robots.txt, mot de passe), ou elle est indexée mais trop loin dans les résultats pour que vous la voyiez. Pour savoir laquelle, tapez `site:votredomaine.fr` dans Google, puis inspectez l’adresse dans Google Search Console : l’outil gratuit de Google vous dit si la page est indexée et, sinon, pourquoi.**
 
-Cet article s’adresse aux artisans et dirigeants de TPE qui ont déjà un site et ne le trouvent pas sur Google. Pas besoin d’être technicien : on avance dans l’ordre, du test le plus simple au plus précis. Et je vous montre un cas réel : mon propre site, techniquement propre, dont plus de la moitié des pages n’étaient pas indexées en octobre 2026.
+Pas besoin d’être technicien : on avance dans l’ordre, du test le plus simple au plus précis. Et je vous montre un cas réel : mon propre site, techniquement propre, dont plus de la moitié des pages n’étaient pas indexées en octobre 2026.
 
 ## D’abord, vérifiez si Google connaît votre site (la commande site: et ses limites)
 
@@ -72,7 +71,7 @@ Quelques précisions, parce que ces mots font peur :
 - **Le robots.txt** indique aux robots les zones qu’ils peuvent explorer : une seule ligne mal placée leur ferme tout le site. Google précise qu’il ne sert pas à cacher une page ; pour cela, il faut `noindex` ou un mot de passe.
 - **Le mode maintenance** : Google n’indexe que des pages qui fonctionnent et s’ouvrent sans identifiant. Une page « en construction » restée en place cache tout le contenu réel.
 - **La canonique** : quand plusieurs adresses affichent le même contenu, Google n’en montre qu’une. Si votre page en désigne une autre comme version principale, elle s’efface à son profit.
-- **Les versions du site** : avec ou sans `www`, en `http` ou en `https`, ce sont pour Google des adresses différentes. Une redirection (un renvoi automatique) vers une seule version, en `https`, lui indique laquelle garder. Si votre navigateur affiche « Non sécurisé », lisez d’abord [pourquoi votre site n’est pas en https](/articles/site-non-securise/).
+- **Les versions du site** : avec ou sans `www`, en `http` ou en `https`, ce sont pour Google des adresses différentes. Une redirection (un renvoi automatique) vers une seule version, en `https`, lui indique laquelle garder. Si votre navigateur affiche « Non sécurisé », commencez par le certificat et le suivi du site, traités dans l’article sur la [maintenance d’un site](/articles/maintenance-site-web/#alerte-non-sécurisé-et-certificat-ssl).
 
 Vous ne savez pas vérifier ces points seul ? C’est le travail de votre prestataire. Si vous n’avez plus de contact avec lui, l’article [changer de prestataire web](/articles/changer-prestataire-web/) explique comment récupérer vos accès.
 
@@ -165,7 +164,7 @@ Ma règle pratique : si une page importante n’est toujours pas indexée **plus
 
 Vous avez trouvé la cause et vous pouvez la corriger ? Parfait : demandez l’indexation, puis revenez voir dans deux ou trois semaines.
 
-Si vous bloquez à une étape, ou si vous ne savez pas lire ce que dit Search Console, je peux regarder avec vous. Je suis [développeur web freelance](/services/developpeur-web-freelance/), basé à Achères, et je vérifie ces points à chaque [refonte de site internet](/refonte-site-internet/) comme dans mes autres [services](/services/) ; mes [tarifs](/#tarifs) détaillent ce qui est compris. Prenez rendez-vous : nous regarderons ensemble ce qui empêche Google de montrer votre site, sans engagement.
+Si vous bloquez à une étape, ou si vous ne savez pas lire ce que dit Search Console, je peux regarder avec vous. Je vérifie ces points à chaque [refonte de site internet](/refonte-site-internet/) ; mes [tarifs](/#tarifs) détaillent ce qui est compris, et ma page de [développeur web freelance](/services/developpeur-web-freelance/) présente le reste. Prenez rendez-vous : nous regarderons ensemble ce qui empêche Google de montrer votre site, sans engagement.
 
 ## Questions fréquentes
 

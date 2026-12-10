@@ -6,6 +6,7 @@ image:
   src: "/articles/bandeau-cookies/cover.webp"
   alt: "Trois cartes. Le choix : aperçu d’un bandeau cookies présentant mesure d’audience et publicité, avec les boutons Tout refuser, Personnaliser et Tout accepter au même niveau. Les cas : session et sécurité exemptés, audience anonyme sous conditions CNIL, Google Analytics, publicité et vidéos soumis à accord. Les règles : rien avant le clic, refuser en un clic, choix par finalité, conservé six mois, modifiable en bas de page."
 pubDate: 2026-11-25
+updatedDate: 2026-12-09
 author: "William De Azevedo"
 draft: false
 tags: ["RGPD", "conformité", "site vitrine", "tpe"]
@@ -16,8 +17,6 @@ tags: ["RGPD", "conformité", "site vitrine", "tpe"]
 Beaucoup de sites de TPE affichent un bandeau inutile alors qu’ils n’ont aucun suivi — ou, à l’inverse, un bandeau purement décoratif qui laisse tourner les scripts en arrière-plan. Ce guide vous donne les règles pratiques, un modèle de texte à adapter et une vérification en cinq minutes, sans toucher au code.
 
 > **À savoir :** cet article est une explication pratique, pas un conseil juridique. Il s’appuie sur les textes et guides de la CNIL cités en fin d’article. Pour un cas particulier ou une activité réglementée, faites valider votre configuration par un juriste.
-
-Je suis développeur web et designer freelance à Achères (78). Je mets régulièrement au propre les bandeaux de consentement sur les sites de TPE, d’artisans et d’indépendants — à commencer par le mien.
 
 ## Bandeau cookies : est-il toujours obligatoire ?
 
@@ -51,7 +50,7 @@ Si votre site a besoin d’une bannière cookies, six exigences ressortent des l
 
 ### 1. Aucun traceur soumis à consentement avant le choix
 
-Tant que le visiteur n’a pas cliqué sur un bouton d’accord, **aucun script soumis à consentement ne doit s’exécuter**. C’est le défaut numéro un des bandeaux installés à la va-vite : la fenêtre s’affiche en bas d’écran, mais Google Analytics et les balises publicitaires sont déjà chargés depuis la première seconde.
+Tant que le visiteur n’a pas cliqué sur un bouton d’accord, **aucun script soumis à consentement ne doit s’exécuter**. C’est le défaut numéro un des bandeaux installés sans réglage : la fenêtre s’affiche en bas d’écran, mais Google Analytics et les balises publicitaires sont déjà chargés depuis la première seconde.
 
 ### 2. « Tout refuser » aussi simple que « Tout accepter »
 
@@ -94,7 +93,7 @@ Adaptez chaque mot à la réalité de votre site : si vous n’avez pas de publ
 
 ## Les erreurs les plus fréquentes sur un site de TPE
 
-Sur les sites de petites entreprises que j’audite, les mêmes écarts reviennent presque systématiquement :
+Sur les sites de petites entreprises, les mêmes écarts reviennent souvent :
 
 | Erreur fréquente | Pourquoi elle pose problème | Ce qu’il faut faire à la place |
 | --- | --- | --- |
@@ -120,15 +119,33 @@ Vous pouvez déjà détecter la plupart des défauts depuis votre téléphone ou
 
 Ce contrôle visuel repère les erreurs d’interface. Pour le dernier point — vérifier qu’aucun traceur ne part sur le réseau avant votre clic — demandez un contrôle technique à votre prestataire (ou vérifiez avec lui dans les outils du navigateur).
 
-## Exemple fictif : une ostéopathe met son site vitrine au clair
+## Relevé réel : le bandeau de ce site testé le 09/12/2026
 
-Voici un cas **fictif**, imaginé pour illustrer la méthode : aucune praticienne réelle n’est visée. Claire, ostéopathe installée à Poissy, a un site vitrine de cinq pages créé il y a quatre ans.
+Voici un contrôle technique de mon propre site, relevé le 09/12/2026 vers 23 h 16 (UTC) : un navigateur Chromium neuf, sans cookie, en largeur de téléphone (390 pixels), piloté par un script qui relève les cookies, le stockage local et les domaines contactés avant tout choix, après « Tout refuser », puis après « Tout accepter ».
 
-- **Avant :** un vieux bandeau en bas d’écran affiche « En poursuivant votre navigation, vous acceptez les cookies » avec un seul bouton « OK ». Google Analytics se charge dès l’arrivée sur le site, et la page Contact embarque une carte Google Maps interactive. Aucun lien en pied de page ne permet de modifier son choix.
-- **Le tri :** Claire regarde ce qui lui sert vraiment. Elle ne fait pas de publicité en ligne et n’ouvre presque jamais Google Analytics. Sur la page Contact, un plan statique avec un lien « Ouvrir l’itinéraire » suffit à ses patients.
-- **Après :** elle retire Google Analytics et remplace la carte interactive par une image légère reliée à l’itinéraire. Son site ne dépose plus que des cookies techniques nécessaires à son fonctionnement : elle peut supprimer le bandeau devenu inutile, et sa page de confidentialité explique simplement qu’aucun traceur publicitaire ni d’audience n’est déposé.
+![Page d’accueil de williamdeazevedo.fr sur mobile à la première visite : en bas, le bandeau « Cookies : avec votre accord, Rybbit et Google Analytics mesurent l’audience, et Google Ads les contacts issus de nos annonces », avec les boutons Tout refuser, Tout accepter et Réglages des cookies, de même taille.](/articles/bandeau-cookies/bandeau-premiere-visite.webp)
 
-La meilleure façon de simplifier un bandeau cookies est souvent de **retirer les traceurs dont vous ne vous servez pas**.
+_Le bandeau à la première visite, capture du 09/12/2026 (largeur 390 pixels)._
+
+![Les réglages du bandeau : Essentiels toujours actifs, Mesure d’audience (Rybbit et Google Analytics) et Suivi publicitaire (Google Ads) désactivés par défaut, puis les boutons Tout refuser, Tout accepter et Enregistrer mes choix.](/articles/bandeau-cookies/reglages-cookies.webp)
+
+_Le second niveau, un interrupteur par finalité, les deux choix facultatifs désactivés par défaut, capture du 09/12/2026._
+
+Le bandeau lui-même suit les règles vues plus haut : « Tout refuser » au même niveau que « Tout accepter », un choix par finalité, rien de coché d’avance. Le relevé technique montre autre chose :
+
+| Moment | Cookies sur `.williamdeazevedo.fr` | Domaines tiers contactés | Stockage local |
+| --- | --- | --- | --- |
+| Avant tout choix | `cf_zaraz_client`, `cfz_zaraz-analytics`, `cfz_google-analytics_v4` (1 an), `cfzs_google-analytics_v4` (session) | `static.cloudflareinsights.com` | Vide |
+| Après « Tout refuser » | Les mêmes quatre | `static.cloudflareinsights.com` | `wui-consent`, `disable-rybbit` |
+| Après « Tout accepter » | Les mêmes quatre | En plus : `analytics.williamdeazevedo.fr` (Rybbit), `www.googletagmanager.com` | `wui-consent`, `rybbit-visitor-id` |
+
+Ce que j’en lis, sans arrondir :
+
+- **Ce que le bandeau pilote fonctionne.** Rybbit et Google Tag Manager ne partent qu’après « Tout accepter » ; après un refus, le site note `disable-rybbit`.
+- **Un outil échappe au bandeau.** Les quatre cookies viennent de Cloudflare Zaraz, un gestionnaire de balises activé dans le compte de l’hébergeur, pas dans le code du site. Leurs noms désignent Zaraz et Google Analytics 4, et ils sont posés avant tout choix, puis gardés après un refus, trois d’entre eux pour un an. Ce que Cloudflare transmet ensuite depuis ses serveurs ne se voit pas dans le navigateur ; mais un cookie lié à la mesure d’audience posé sans accord est ce que vise la règle n° 1.
+- **Un script tiers aussi.** `static.cloudflareinsights.com` est contacté dans les trois cas, et la page envoie une mesure à `/cdn-cgi/rum`.
+
+C’est un défaut réel de mon site, que je laisse visible ici plutôt que de le cacher : il montre qu’un bandeau bien fait ne suffit pas si un outil se branche ailleurs, ici chez l’hébergeur. Le contrôle visuel des cinq minutes ne le voit pas : il faut le contrôle technique conseillé plus haut, dans les outils du navigateur, avant de cliquer.
 
 ## Que demander à votre prestataire web
 
@@ -144,9 +161,7 @@ Un prestataire sérieux sait répondre précisément à ces cinq points, sans vo
 
 ## Un doute sur les traceurs de votre site ? Parlons-en
 
-Un site propre, rapide et respectueux des visiteurs demande peu d’outils — seulement ceux dont vous avez vraiment besoin, bien réglés. Je conçois et je refais des sites pour des TPE, des artisans et des indépendants à Achères, Poissy, Saint-Germain-en-Laye, Conflans-Sainte-Honorine et dans le reste des Yvelines, ainsi qu’à distance.
-
-Si vous créez un nouveau site, la gestion des traceurs se prévoit dès le départ dans une [création de site internet professionnel](/creation-site-internet-professionnel/) ou une [création de site vitrine](/creation-site-vitrine/). Si votre site existe déjà et accumule des scripts mal branchés, nous pouvons faire le point lors d’un [audit de site](/articles/audit-seo/) ou d’une [refonte de site internet](/refonte-site-internet/). Envoyez-moi simplement l’adresse de votre site pour en discuter.
+Un site respectueux des visiteurs demande peu d’outils : seulement ceux dont vous avez besoin, bien réglés. Pour un nouveau site, la gestion des traceurs se prévoit dès le départ dans une [création de site vitrine](/creation-site-vitrine/) ; pour un site existant qui accumule des scripts mal branchés, c’est l’occasion d’une [refonte de site internet](/refonte-site-internet/). Envoyez-moi l’adresse de votre site et je vous dirai ce qui s’y charge avant le clic.
 
 ## Questions fréquentes
 

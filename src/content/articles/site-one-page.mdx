@@ -6,7 +6,7 @@ image:
   src: "/articles/site-one-page/cover.webp"
   alt: "Trois cartes. One page : une adresse, six sections (promesse, services, preuves, méthode, à propos, contact). Le test : un service principal, une zone en une phrase, une seule action, un défilement raisonnable, pas de publication régulière. Plusieurs pages : la promesse devient l’accueil, les services une page chacun, les preuves une page réalisations, le contact sa propre page, et l’adresse du site reste inchangée."
 pubDate: 2026-10-23
-updatedDate: 2026-11-12
+updatedDate: 2026-12-09
 author: "William De Azevedo"
 draft: false
 tags: ["site vitrine", "tpe", "artisan"]
@@ -16,7 +16,7 @@ tags: ["site vitrine", "tpe", "artisan"]
 
 « Il me faut combien de pages ? » C’est l’une des premières questions qu’on me pose. Certains pensent qu’un vrai site doit forcément avoir un long menu et un blog ; d’autres veulent une page unique, parce que c’est plus rapide. Les deux ont parfois raison.
 
-Je suis développeur web et designer freelance à Achères (78). Je réalise des sites d’une seule page et des sites de plusieurs pages. Plutôt que de vous demander de me croire sur parole, voici un test en cinq questions pour choisir, et la façon d’éviter de vous enfermer si votre entreprise grandit.
+Voici un test en cinq questions pour choisir, et la façon d’éviter de vous enfermer si votre entreprise grandit.
 
 ## Un site one page, c’est quoi exactement ?
 
@@ -24,12 +24,7 @@ Un site one page (on dit aussi « site une page » ou « site monopage ») tient
 
 Seules les mentions légales et la politique de confidentialité vivent à part, sur leur propre page, reliées depuis le bas du site.
 
-On le confond souvent avec la [landing page](/articles/landing-page/). La différence tient en une phrase : une landing page sert une campagne et une seule action, alors qu’un site one page présente toute votre activité, comme le ferait un site vitrine plus classique.
-
-| Format | Ce qu’il présente | Pour qui |
-| --- | --- | --- |
-| Site one page | Toute l’activité, en sections sur une seule page | Une entreprise avec une offre principale et une zone claire |
-| Site de plusieurs pages | Chaque service, les réalisations, la méthode sur des pages séparées | Une entreprise avec plusieurs services ou des contenus à publier |
+On le confond souvent avec la landing page, qui sert une campagne et une seule action : voyez [plus bas](#landing-page-ou-page-service-ne-pas-les-confondre) ce qui les distingue.
 
 ## Le test : votre activité tient-elle en une seule page ?
 
@@ -65,7 +60,7 @@ J’ai donc construit une page unique orientée confiance, qui enchaîne :
 - la zone d’intervention ;
 - un formulaire de contact sécurisé.
 
-Le logo et l’identité visuelle avaient été travaillés en amont par Persistance Studio. Le résultat : une présence professionnelle, rapide et lisible, avec un parcours court qui guide vers la prise de contact.
+Le logo et l’identité visuelle avaient été travaillés en amont par Persistance Studio. Relevé le 09/12/2026 sur sa page d’accueil, avec Lighthouse 12.8.2 en mode mobile (débit simulé, médiane de trois passages) : performance 92, accessibilité 100, 29 requêtes, et aucun défilement horizontal à 320 pixels de large ([capture et méthode](/articles/site-responsive/#test-réel-deux-sites-mesurés-le-09122026)).
 
 On y retrouve les critères du test : un métier, une zone d’intervention, une seule action attendue (la prise de contact) et un parcours court.
 
@@ -77,7 +72,7 @@ Pour que cette fiche Google travaille avec votre site, voyez l’article sur [la
 
 ### Un projet ou un événement ponctuel
 
-Une exposition, une ouverture de boutique, une saison : une page suffit pour présenter le projet, la date et le moyen de réserver. Si le but est de soutenir une campagne publicitaire avec une seule action, c’est plutôt le rôle d’une [landing page](/articles/landing-page/).
+Une exposition, une ouverture de boutique, une saison : une page suffit pour présenter le projet, la date et le moyen de réserver. Si le but est de soutenir une campagne publicitaire avec une seule action, c’est plutôt le rôle d’une [landing page](#landing-page-ou-page-service-ne-pas-les-confondre).
 
 ## Les cas où il vous freine
 
@@ -94,6 +89,20 @@ Le one page n’a pas de défaut en soi. Il a des limites de format, qui devienn
 | Vous hésitez sur l’ordre des services dans la page | Vos services sont assez différents pour avoir chacun leur page |
 | Vous voulez ajouter une section « actualités » | Un espace articles ou réalisations, sur des pages séparées, sera plus adapté |
 | Vos clients disent « je n’ai pas trouvé votre numéro » | La page est trop longue, ou le contact est trop loin |
+
+## Landing page ou page service, ne pas les confondre
+
+Une landing page (page d’atterrissage) est conçue pour une seule action (demander un devis, s’inscrire, réserver) et pour des visiteurs venus d’une source précise : annonce, e-mail, QR code sur un flyer. Elle retire la navigation pour ne pas ouvrir d’autres chemins. Un site one page garde son menu et présente toute l’activité ; une page service, elle, fait trouver et choisir une prestation au sein d’un site complet.
+
+| Format | Visiteurs | Navigation |
+| --- | --- | --- |
+| Landing page | Une campagne, un e-mail, un lien partagé | Réduite ou absente |
+| Site one page | Google, fiche d’établissement, recommandations | Un menu qui fait défiler |
+| Page service | Google | Celle du site complet |
+
+La landing page a du sens quand vous provoquez le trafic : une annonce sur un diagnostic gratuit doit mener à une page qui parle de ce diagnostic, pas à l’accueil. Elle sert aussi un lancement, une offre limitée, ou un logiciel en ligne : l’accueil de [Motivai](/articles/premier-side-project-motivai/), mon logiciel de lettres de motivation, est une landing page.
+
+Un artisan ou un cabinet me demande souvent une landing page alors que son besoin est d’être trouvé sur Google pour son métier et sa zone, puis contacté. Isolée, elle ne cible qu’une recherche, rassure moins sans menu et reste difficile à découvrir si rien ne la relie au reste. Mieux vaut une **page service** par prestation importante, construite avec la rigueur d’une landing page : promesse claire, preuves, réponses aux objections, appel à l’action visible. Elle profite des réalisations, des avis et du contact du site au lieu de tout porter seule. Si votre site actuel ne le permet pas, le sujet est plutôt la [refonte de site internet](/refonte-site-internet/).
 
 ## Un site one page et Google : ce qui se passe vraiment
 
@@ -124,9 +133,9 @@ Un bon site one page suit l’ordre des questions que se pose votre client en ar
 5. **À propos.** Votre visage et quelques phrases sur vous. Pour une petite entreprise, c’est un argument de confiance.
 6. **Le contact.** Téléphone, adresse e-mail et un formulaire court. Ce formulaire collecte des données personnelles : indiquez ce que vous en faites (voyez [l’article sur le RGPD et le formulaire de contact](/articles/rgpd-formulaire-de-contact/)).
 
-Avant le développement, cet ordre se vérifie sur la maquette, version mobile comprise : voyez [comment relire et valider la maquette de votre site](/articles/maquette-site-web/).
+Cet ordre se vérifie sur la maquette, version mobile comprise : voyez [comment la relire et la valider](/articles/maquette-site-web/).
 
-Une page unique doit aussi rester utilisable par tous : un menu qui fonctionne au clavier et mène au bon endroit, des textes assez contrastés pour être lus en plein soleil sur un téléphone, des titres dans l’ordre pour les personnes qui utilisent un lecteur d’écran. L’accessibilité est un point auquel je tiens : vous pouvez faire un premier contrôle vous-même avec [l’article pour tester l’accessibilité d’un site](/articles/tester-accessibilite-site-web/).
+Une page unique doit aussi rester utilisable par tous : menu qui fonctionne au clavier, textes assez contrastés pour être lus en plein soleil sur un téléphone, titres dans l’ordre pour un lecteur d’écran. Vous pouvez faire un premier contrôle vous-même avec [la méthode de test d’accessibilité](/articles/site-responsive/#accessibilité-un-premier-contrôle).
 
 Enfin, les mentions légales et la politique de confidentialité vont sur leur propre page, reliées par un lien en bas de la page unique. Elles ne prennent pas de place dans le parcours, mais elles doivent être là. Le contenu attendu est détaillé dans [l’article sur les mentions légales](/articles/mentions-legales-site-internet-professionnel/).
 
@@ -152,15 +161,13 @@ Si votre site actuel n’a pas été pensé pour évoluer et qu’il faut vraime
 
 ## Votre site one page, ou plus, selon votre activité
 
-Je propose les deux formats et je vous aide à choisir selon votre activité plutôt que selon votre budget. Si une page unique suffit, je vous le dis ; si elle risque de vous freiner, aussi.
-
-Je suis basé à Achères, dans les Yvelines, et je travaille aussi avec des clients à distance : SARL LE FELLIC est à Rennes. Découvrez comment je conçois un [site vitrine](/creation-site-vitrine/), ou parcourez les différents [formats de site](/#tarifs) que je réalise. Parlez-moi de votre activité : nous ferons le test ensemble.
+Je propose les deux formats et je vous aide à choisir selon votre activité plutôt que selon votre budget : si une page unique suffit, je vous le dis ; si elle risque de vous freiner, aussi. Le site une page est affiché 1 200 € HT ([tarifs](/#tarifs)) ; avec plusieurs services, voyez la [création de site vitrine](/creation-site-vitrine/). Parlez-moi de votre activité : nous ferons le test ensemble.
 
 ## Questions fréquentes
 
 ### Combien coûte un site one page ?
 
-Réalisé par un professionnel, un site one page coûte en général entre 1 000 et 3 000 € (relevé en novembre 2026). C’est moins qu’un site de plusieurs pages, mais le travail le plus important reste le même : clarifier votre message, choisir vos preuves et soigner le design. S’y ajoutent chaque année le nom de domaine et l’hébergement. Mes prix de départ sont dans [ma grille de tarifs](/#tarifs), et [l’article qui compare deux budgets de site vitrine](/articles/site-600-euros-vs-site-2000-euros/) explique d’où viennent les écarts entre devis.
+Réalisé par un professionnel, un site one page coûte en général entre 1 000 et 3 000 € (relevé en novembre 2026). C’est moins qu’un site de plusieurs pages, mais le travail le plus important reste le même : clarifier votre message, choisir vos preuves et soigner le design. S’y ajoutent chaque année le nom de domaine et l’hébergement. Mon site une page est affiché 1 200 € HT, une page en ligne en 10 jours ([tarifs](/#tarifs)), et [l’article qui compare deux budgets de site vitrine](/articles/site-600-euros-vs-site-2000-euros/) explique d’où viennent les écarts entre devis.
 
 ### Un site one page est-il plus rapide qu’un site de plusieurs pages ?
 
@@ -174,6 +181,7 @@ Oui. Wix, par exemple, propose des modèles conçus pour une seule page, et d’
 
 - [Google Search Central : bonnes pratiques pour la structure des URL](https://developers.google.com/search/docs/crawling-indexing/url-structure) (section « Don’t use URL fragments to change content »), en anglais, lu le 23/10/2026
 - [Google Search Central : influencer vos liens de titre dans les résultats de recherche](https://developers.google.com/search/docs/appearance/title-link?hl=fr) (un titre descriptif et distinct par page), lu le 23/10/2026
+- [Google Search Central : bien débuter en référencement naturel](https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=fr) (comment Google découvre les pages, notamment grâce aux liens)
 - [economie.gouv.fr : mentions sur votre site internet, les obligations à respecter](https://www.economie.gouv.fr/entreprises/developper-son-entreprise/innover-et-numeriser-son-entreprise/mentions-sur-votre-site-internet-les-obligations-respecter), lu le 23/10/2026
 - [web.dev : chargement différé des images au niveau du navigateur](https://web.dev/articles/browser-level-image-lazy-loading?hl=fr) (images hors écran récupérées dès le chargement par défaut, attribut `loading="lazy"`), lu le 12/11/2026
 - [Wix : site one-page, définition et exemples](https://fr.wix.com/blog/comment-creer-site-one-page) (modèles Wix conçus pour une seule page), lu le 12/11/2026

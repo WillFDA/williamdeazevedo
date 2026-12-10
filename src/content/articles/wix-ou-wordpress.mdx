@@ -6,7 +6,7 @@ image:
   src: "/articles/wix-ou-wordpress/cover.webp"
   alt: "Trois cartes. Wix : hébergé et entretenu par la plateforme, site non déplaçable, domaine transférable. WordPress : hébergeur au choix, entretien par vous ou un pro, site déplaçable, extensions à mettre à jour. Sur mesure : comptes à votre nom, entretien par votre prestataire, code livré à exiger, textes modifiables avec un CMS."
 pubDate: 2026-10-21
-updatedDate: 2026-11-12
+updatedDate: 2026-12-09
 author: "William De Azevedo"
 draft: false
 tags: ["site vitrine", "tpe"]
@@ -16,7 +16,7 @@ tags: ["site vitrine", "tpe"]
 
 Wix ou WordPress ? Posée comme ça, la question ressemble à un choix de logiciel. En réalité, vous choisissez surtout à qui appartiendra votre site dans trois ans, qui l’entretiendra, et ce qu’il deviendra le jour où vous voudrez changer de prestataire ou d’outil.
 
-Je suis développeur web et designer freelance à Achères (78). Je ne vends ni Wix ni WordPress : je code des sites sur mesure, avec un outil d’édition quand le client veut modifier ses textes lui-même. Pour la troisième option, je suis donc juge et partie : je vous dirai aussi quand Wix ou WordPress conviennent mieux.
+Je ne vends ni Wix ni WordPress : je code des sites sur mesure, avec un outil d’édition quand le client veut modifier ses textes lui-même. Pour la troisième option, je suis donc juge et partie : je vous dirai aussi quand Wix ou WordPress conviennent mieux.
 
 ## Wix et WordPress : deux modèles différents, pas deux logiciels concurrents
 
@@ -30,7 +30,7 @@ C’est le principe d’une location : tout est prêt, rien n’est à installer
 
 ### WordPress : un logiciel libre installé chez l’hébergeur de votre choix
 
-WordPress est un logiciel libre, publié sous licence GPL : chacun peut l’utiliser, l’étudier, le modifier et le redistribuer. Selon WordPress.org, il fait tourner plus de 43 % des sites web. Vous l’installez (ou votre prestataire l’installe) chez l’hébergeur de votre choix, et vous pouvez le déplacer ailleurs plus tard.
+WordPress est un logiciel libre, publié sous licence GPL : chacun peut l’utiliser, l’étudier, le modifier et le redistribuer. Selon W3Techs, il fait tourner 38,2 % de l’ensemble des sites web (relevé du 9 décembre 2026), soit 57,4 % de ceux dont on connaît le système de gestion de contenu. Vous l’installez (ou votre prestataire l’installe) chez l’hébergeur de votre choix, et vous pouvez le déplacer ailleurs plus tard.
 
 Une précision pour éviter la confusion : WordPress.com est un service où l’hébergement est inclus, alors que WordPress.org distribue le logiciel à installer soi-même. Les deux utilisent le même WordPress ; la différence, c’est qui héberge. Ici, « WordPress » désigne la version installée chez un hébergeur.
 
@@ -106,7 +106,7 @@ L’article sur la [maintenance de site web](/articles/maintenance-site-web/) co
 
 ### Un exemple : les failles critiques de PHP en octobre 2026
 
-WordPress fonctionne avec PHP, un langage installé sur le serveur de l’hébergeur. Le 20 octobre 2026, [l’équipe de PHP a annoncé](https://www.php.net/archive/2026.php#2026-10-20-1) deux failles critiques, de gravité 9,2 sur 10. Selon [le CERT-FR](https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/), le centre d’alerte de l’État en cybersécurité, toutes les versions de PHP, de la 5 à la 8, étaient concernées. Les versions corrigées, [PHP 8.5.12, 8.4.27, 8.3.36 et 8.2.35](https://www.php.net/archive/2026.php#2026-10-21-5), sont sorties le 21 octobre. Les versions 8.1 et antérieures ne sont plus maintenues : le CERT-FR recommande de passer à une version maintenue et corrigée.
+WordPress fonctionne avec PHP, un langage installé sur le serveur de l’hébergeur. Le 20 octobre 2026, [l’équipe de PHP a annoncé](https://www.php.net/archive/2026.php#2026-10-20-1) deux failles critiques, de gravité 9,2 sur 10. Selon [le CERT-FR](https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/) (alerte CERTFR-2026-ALE-014), le centre d’alerte de l’État en cybersécurité, étaient concernées toutes les versions 5.x, 7.x, 8.0.x et 8.1.x, ainsi que les versions 8.2 à 8.5 antérieures à PHP 8.2.35, 8.3.36, 8.4.27 et 8.5.12, les versions corrigées, disponibles le 21 octobre. Les versions 8.1 et antérieures ne sont plus maintenues : le CERT-FR recommande de passer à une version maintenue et corrigée. Il a ensuite constaté des tentatives d’exploitation de ces failles sur des déploiements précis de PHP.
 
 Ce que cela change, selon l’option :
 
@@ -122,13 +122,13 @@ WordPress ou Wix : la plupart des comparatifs s’arrêtent à ce duel. Il exist
 
 Un site sur mesure ne part pas d’un modèle. Il part de votre offre : ce que vos clients cherchent, ce qui les rassure, et le chemin le plus court vers un appel ou une demande de devis. Le design reprend votre identité (voir ce que doit contenir [une charte graphique d’entreprise](/articles/charte-graphique-entreprise/)). Le code ne contient que ce qui sert, ce qui aide à garder un site rapide sur mobile.
 
-Le site de [Le Fellic](/realisations/le-fellic/), une entreprise de maîtrise d’œuvre à Rennes, part ainsi de son offre : une page unique, construite autour du métier, des projets témoins, de la zone d’intervention et d’un formulaire de contact sécurisé.
+Relevé le 09/12/2026 sur deux sites sur mesure que j’ai codés, avec Lighthouse 12.8.2 en mode mobile (débit simulé, médiane de trois passages sur la page d’accueil) : Le Fellic obtient 92 en performance avec 29 requêtes, ce site 89 avec 37 requêtes et 232 Kio transférés ([méthode et captures](/articles/site-responsive/#test-réel-deux-sites-mesurés-le-09122026)). Ce n’est pas un duel contre Wix ou WordPress : je n’ai mesuré aucun site fait avec ces outils.
 
 ### « Je veux pouvoir modifier mes textes » : sur mesure ne veut pas dire figé
 
 Un site sur mesure peut être relié à un outil d’édition de contenus (un CMS), qui permet de modifier les textes, les photos ou les articles sans toucher au code.
 
-Le site de [Persistance](/realisations/persistance/), un studio d’accompagnement graphique, fonctionne ainsi : la cliente peut publier elle-même ses articles, ses réalisations et ses témoignages, grâce au CMS Sanity.
+Deux de mes réalisations montrent ces deux cas : une page unique pour une entreprise de maîtrise d’œuvre (Le Fellic) et un site que sa propriétaire alimente elle-même grâce à un CMS (Persistance). Je les commente dans l’article sur [des exemples de sites vitrines](/articles/exemples-sites-vitrines/).
 
 ### Les points à exiger : code livré, accès à votre nom, documentation
 
@@ -149,15 +149,15 @@ Il n’y a pas de meilleur outil dans l’absolu, seulement une option adaptée 
 | Vous testez une activité et vous voulez tout faire seul | Wix | Mise en ligne rapide, rien à installer, pas de mises à jour à gérer |
 | Vous voulez publier souvent, garder la main et pouvoir changer de prestataire | WordPress | Autonomie sur les contenus, et de nombreux prestataires pour le reprendre |
 | Vous êtes artisan ou TPE et vous attendez des demandes de devis, une image soignée et un site rapide | Sur mesure | Un site construit autour de votre offre et de votre parcours de contact |
-| Vous avez déjà un Wix ou un WordPress qui ne vous apporte aucun contact | Audit, puis refonte | Comprendre ce qui bloque avant de changer d’outil |
+| Vous avez déjà un Wix ou un WordPress qui ne génère aucune demande | Audit, puis refonte | Comprendre ce qui bloque avant de changer d’outil |
 
 Dans le dernier cas, changer d’outil ne règle rien si la structure et les contenus restent les mêmes. Commencez par un diagnostic, puis envisagez une [refonte de site internet](/refonte-site-internet/) si elle se justifie.
 
-Enfin, pour une simple [page de campagne](/articles/landing-page/), un outil sans code peut suffire.
+Enfin, pour un [site d’une seule page](/articles/site-one-page/), un outil sans code peut suffire.
 
 ## Votre site, on en parle ?
 
-Vous hésitez entre ces trois options, ou vous voulez savoir si votre site actuel mérite d’être gardé ? Je suis développeur web freelance à Achères, dans les Yvelines, et je travaille aussi avec des clients à distance. Découvrez comment je conçois un [site vitrine](/creation-site-vitrine/), ou parcourez mes [services](/services/). Prenez rendez-vous : nous regarderons ensemble ce qui convient à votre activité, sans engagement.
+Vous hésitez entre ces trois options, ou vous voulez savoir si votre site actuel mérite d’être gardé ? Écrivez-moi : nous regarderons ensemble ce qui convient à votre activité, sans engagement. Pour du sur mesure, je détaille la [création de site vitrine](/creation-site-vitrine/) ; pour un site existant, la [refonte de site internet](/refonte-site-internet/).
 
 ## Questions fréquentes
 
@@ -182,12 +182,13 @@ Pas en soi : vos clients jugent ce qu’ils voient, pas l’outil. Un site Wix s
 - [Wix : exporter ou intégrer votre site Wix ailleurs](https://support.wix.com/fr/article/exporter-ou-int%C3%A9grer-votre-site-wix-ailleurs) (hébergement sur les serveurs de Wix, propriété du contenu, sécurité et HTTPS, mises à jour automatiques), lu le 21/10/2026
 - [Wix : transférer votre domaine Wix en dehors de Wix](https://support.wix.com/fr/article/transf%C3%A9rer-votre-domaine-wix-en-dehors-de-wix) (délai de 60 jours, code de transfert, e-mail professionnel), lu le 21/10/2026
 - Centre d’aide Wix : [créer son site](https://support.wix.com/fr/article/utiliser-un-template-vierge-avant-de-commencer), [ajouter une appli](https://support.wix.com/fr/article/ajouter-une-appli-%C3%A0-votre-site), [inviter des collaborateurs](https://support.wix.com/fr/article/inviter-des-administrateurs%E2%80%8B-de-site), [verrou de 60 jours](https://support.wix.com/fr/article/transf%C3%A9rer-votre-domaine-dans-les-60-jours-apr%C3%A8s-son-enregistrement), lu le 21/10/2026
-- [WordPress.org : à propos de WordPress](https://wordpress.org/about/) (licence GPL, part des sites), en anglais
+- [WordPress.org : à propos de WordPress](https://wordpress.org/about/) (licence GPL), en anglais, lu le 09/12/2026
+- [W3Techs : WordPress, statistiques d’usage](https://w3techs.com/technologies/details/cm-wordpress) (38,2 % de tous les sites, 57,4 % des CMS connus, données du 9 décembre 2026), en anglais, lu le 09/12/2026
 - [WordPress.com : WordPress.com ou WordPress.org](https://wordpress.com/support/com-vs-org/), en anglais
 - [WordPress : mettre à jour WordPress](https://wordpress.org/documentation/article/updating-wordpress/) et [mises à jour automatiques des thèmes et extensions](https://wordpress.org/documentation/article/plugins-themes-auto-updates/), en anglais
 - [WordPress : l’outil d’export](https://wordpress.org/documentation/article/tools-export-screen/) et [déplacer un site WordPress](https://developer.wordpress.org/advanced-administration/upgrade/migrating/), en anglais
 - [Google Search Central : guide de démarrage en référencement](https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=fr)
-- PHP : [annonce du 20 octobre 2026](https://www.php.net/archive/2026.php#2026-10-20-1) et [avis de sécurité du 21 octobre 2026](https://www.php.net/archive/2026.php#2026-10-21-5) (CVE-2026-109618 et CVE-2026-109619), en anglais, lu le 21/10/2026
-- [CERT-FR : alerte CERTFR-2026-ALE-014, multiples vulnérabilités dans PHP](https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/), lu le 21/10/2026
+- PHP : [annonce du 20 octobre 2026](https://www.php.net/archive/2026.php#2026-10-20-1) (CVE-2026-109618 et CVE-2026-109619), en anglais, lu le 21/10/2026
+- [CERT-FR : alerte CERTFR-2026-ALE-014, multiples vulnérabilités dans PHP](https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/), versions concernées et mise à jour du 26 octobre, lu le 09/12/2026
 - Centre d’aide Wix : [construire un site gratuitement](https://support.wix.com/fr/article/construire-un-site-web-gratuitement), [booster votre site](https://support.wix.com/fr/article/booster-votre-site-au-premium) (site gratuit ou payant) et [annuler un forfait Premium](https://support.wix.com/fr/article/annuler-un-forfait-premium-ou-studio-wix), lu le 12/11/2026
 - Repères de prix (relevés le 12/11/2026) : [Wix, combien coûte un site Wix](https://fr.wix.com/blog/combien-coute-un-site-wix) (prix TVA incluse, en paiement annuel), [OVHcloud, hébergement web](https://www.ovhcloud.com/fr/web-hosting/) et [nom de domaine .fr](https://www.ovhcloud.com/fr/domains/tld/fr/), [o2switch, l’offre unique](https://www.o2switch.fr/hebergement-illimite/), thèmes WordPress [GeneratePress](https://generatepress.com/pricing/) et [Astra](https://wpastra.com/pricing/) (en anglais). Prix de renouvellement, hors remise de première année.

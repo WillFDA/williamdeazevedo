@@ -6,6 +6,7 @@ image:
   src: "/articles/redirection-301/cover.webp"
   alt: "Trois cartes. Le trajet : une ancienne adresse, votresite.fr/nos-travaux/, renvoie en 301 vers la nouvelle, votresite.fr/realisations/, avec le message « déplacée définitivement ». Les cas : refonte, nouveau domaine, http vers https, pages fusionnées. Les contrôles : une seule étape, côté serveur, pas tout vers l’accueil, redirections gardées au moins un an, permanente (301) et non temporaire (302)."
 pubDate: 2026-11-17
+updatedDate: 2026-12-09
 author: "William De Azevedo"
 draft: false
 tags: ["refonte", "site vitrine", "tpe"]
@@ -13,9 +14,7 @@ tags: ["refonte", "site vitrine", "tpe"]
 
 **Une redirection 301 est un renvoi automatique et permanent : quand quelqu’un ouvre l’ancienne adresse d’une page, il arrive directement sur la nouvelle, et Google comprend que la page a changé d’adresse pour de bon. Vous en avez besoin dès qu’une adresse change : refonte du site, nouveau nom de domaine, passage en https, page fusionnée ou renommée.** Sans elle, vos anciens liens mènent à une erreur, et c’est un client qui la voit.
 
-Un site neuf peut être très réussi et faire perdre des visiteurs dès sa mise en ligne : si les adresses ont changé sans renvoi, les résultats Google, les annuaires et vos liens partagés pointent vers des pages qui n’existent plus. Le risque grandit quand le site est refait vite, à partir d’un modèle ou d’un outil d’IA, sans que personne ne se demande ce que devient l’ancien.
-
-Je suis développeur web et designer freelance à Achères (78). Cet article s’adresse à vous, dirigeant, artisan ou indépendant : pas de code ici, seulement ce qu’il faut comprendre, demander et vérifier.
+Un site neuf peut être très réussi et faire perdre des visiteurs dès sa mise en ligne : si les adresses ont changé sans renvoi, les résultats Google, les annuaires et vos liens partagés pointent vers des pages qui n’existent plus. Le risque grandit quand le site est refait vite, à partir d’un modèle ou d’un outil d’IA, sans que personne ne se demande ce que devient l’ancien. Pas de code ici : seulement ce qu’il faut comprendre, demander et vérifier.
 
 ## Redirection 301 : de quoi parle-t-on ?
 
@@ -45,7 +44,7 @@ Si vous changez de nom de domaine, la redirection n’est qu’une étape : Goo
 
 Sans redirection, l’ancienne adresse n’a plus de page : le visiteur voit une **erreur 404**, « page introuvable ». Cela vaut pour chaque lien vers une ancienne page : résultat Google, annuaire, site partenaire, favori, devis envoyé. Votre fiche Google aussi, si son lien pointe vers une adresse qui a changé.
 
-Un client qui clique sur un ancien lien et tombe sur une erreur ne pense pas « le site a été refait » : il se demande si l’entreprise est encore fiable. Votre site est votre carte de visite, et une carte avec une mauvaise adresse ne sert plus à rien.
+Un client qui clique sur un ancien lien et tombe sur une erreur ne pense pas « le site a été refait » : il se demande si l’entreprise est encore fiable.
 
 Pour savoir ce que Google connaît déjà de votre site, voyez [la méthode d’audit SEO](/articles/audit-seo/) : les adresses qui reçoivent des visites sont celles à ne pas casser.
 
@@ -75,14 +74,14 @@ Google recommande des redirections « côté serveur » dès que c’est possi
 
 ### À partir de quoi : le plan de redirection
 
-Avant la mise en ligne, un bon prestataire établit un **plan de redirection** : un tableau qui associe chaque ancienne adresse à sa nouvelle. Google parle de « mappage » entre les adresses actuelles et le nouveau format. Voici à quoi il ressemble, pour un exemple fictif :
+Avant la mise en ligne, un bon prestataire établit un **plan de redirection** : un tableau qui associe chaque ancienne adresse à sa nouvelle. Google parle de « mappage » entre les adresses actuelles et le nouveau format. Voici celui de ce site, avec le code renvoyé par le site en ligne, relevé le 09/12/2026 :
 
-| Ancienne adresse | Nouvelle adresse | Redirection |
+| Ancienne adresse | Nouvelle adresse | Code relevé |
 | --- | --- | --- |
-| `/nos-travaux/` | `/realisations/` | 301 |
-| `/cuisine-sur-mesure-2019/` | `/realisations/cuisines/` | 301 |
-| `/contact.html` | `/contact/` | 301 |
-| `/promotion-printemps/` | Aucune page équivalente | Pas de redirection : page d’erreur claire |
+| `/blog` et `/blog/` (ancien blog) | `/articles/` | 301 |
+| `/blog/mon-premier-post` | `/articles/premier-side-project-motivai/` | 301 |
+| `/tarifs` et `/tarifs/` (page supprimée) | Section tarifs de l’accueil (`/#tarifs`) | 301 |
+| `/page-qui-n-existe-pas/` (adresse de test) | Aucune | 404 : page d’erreur, pas de renvoi |
 
 Il se construit à partir de la liste des pages existantes. Pour la nouvelle structure, voyez [l’arborescence d’un site web](/articles/arborescence-site-web/) : on décide d’abord des pages, puis on relie l’ancien au nouveau.
 
@@ -106,12 +105,25 @@ Vous pouvez contrôler vous-même l’essentiel, sans outil technique.
 
 1. **Listez dix adresses importantes de l’ancien site** : accueil, services principaux, contact, pages les plus visitées.
 2. **Tapez chaque ancienne adresse dans une fenêtre de navigation privée**, qui ne réutilise pas ce que votre navigateur a gardé de vos visites. Vous devez arriver sur la page équivalente du nouveau site, pas sur l’accueil et pas sur une erreur.
-3. **Cliquez dans la barre d’adresse à l’arrivée** pour voir l’adresse complète : la nouvelle, en `https`, avec ou sans `www` de façon identique partout. Pour une adresse en `http`, ce test ne prouve pas la redirection vers `https` : les navigateurs récents y passent souvent d’eux-mêmes. Si le navigateur affiche « Non sécurisé », voyez [pourquoi votre site n’est pas en https](/articles/site-non-securise/).
+3. **Cliquez dans la barre d’adresse à l’arrivée** pour voir l’adresse complète : la nouvelle, en `https`, avec ou sans `www` de façon identique partout. Pour une adresse en `http`, ce test ne prouve pas la redirection vers `https` : les navigateurs récents y passent souvent d’eux-mêmes. Si le navigateur affiche « Non sécurisé », voyez [l’alerte « Non sécurisé » et le certificat SSL](/articles/maintenance-site-web/#alerte-non-sécurisé-et-certificat-ssl).
 4. **Testez le lien de votre [fiche Google](/articles/fiche-google-my-business-artisan/)**, celui de votre signature d’e-mail et ceux de vos réseaux sociaux.
 5. **Demandez à votre prestataire le relevé de ses tests** : pour chaque ancienne adresse, le code obtenu (301 ou 308, pas 302) et la page d’arrivée. À l’écran, une 301 et une 302 se ressemblent : ce relevé est votre preuve.
 6. **Surveillez la Search Console pendant quelques semaines** : pour chaque adresse classée « Introuvable (404) », vérifiez s’il s’agit d’une page supprimée volontairement ou d’une redirection oubliée.
 
 Une redirection manquante se corrige vite ; l’important est de la voir avant vos clients. Si votre site n’apparaît plus du tout sur Google, lisez [pourquoi votre site n’apparaît pas sur Google](/articles/site-pas-sur-google/).
+
+## Refonte : les contrôles SEO à prévoir
+
+Aucune checklist ne garantit de conserver vos positions : Google prévient que le classement peut fluctuer plusieurs semaines pendant une migration. Le but est d’éviter les pertes dues à des erreurs identifiables.
+
+- **Définir ce qui change.** Une refonte graphique qui conserve les adresses n’est pas une migration. Google conseille de ne changer qu’une chose à la fois : domaine, CMS et mise en page ensemble rendent une baisse difficile à analyser. Pour un petit site, il recommande de migrer toutes les adresses en une seule fois, de préférence quand le trafic est faible.
+- **Garder un état de référence avant de toucher à quoi que ce soit.** Exportez de la Search Console les pages qui reçoivent des clics et des impressions, sur une période représentative de votre saison. Listez les adresses depuis le CMS, les sitemaps et les statistiques, sans oublier images et documents PDF : ils reçoivent aussi des visites. Gardez titres et textes des pages prioritaires, pour savoir plus tard ce qui a disparu. Une page peu visitée peut avoir un rôle commercial : jugez aussi avec vos demandes de devis.
+- **Décider du sort de chaque ancienne adresse** : conserver, déplacer (301), fusionner ou supprimer (404 ou 410). La destination doit répondre à ce que cherchait celui qui suivait l’ancien lien.
+- **Isoler le chantier.** Un `noindex` ou un blocage dans `robots.txt` posé pendant le développement doit figurer sur une liste à retirer au lancement : Google range leur oubli parmi les erreurs fréquentes de migration. Un `noindex` ne protège pas la confidentialité (il concerne l’indexation) : pour un chantier à garder privé, mettez un mot de passe. Et bloquer l’exploration ne désindexe rien : Google ne peut pas voir un `noindex` sur une page qu’il n’a pas le droit d’explorer.
+- **Vérifier la version réellement en ligne**, pas seulement la préproduction : les adresses canoniques désignent les pages publiques, les liens internes pointent directement vers les nouvelles adresses, le sitemap ne contient que les adresses finales, le formulaire et la mesure d’audience fonctionnent encore. Envoyez le nouveau sitemap dans la Search Console et servez-vous de l’inspection d’URL pour les pages douteuses ; cela ne garantit pas l’indexation.
+- **Suivre au lieu d’attendre une alerte.** Contrôles rapprochés au lancement, puis réguliers pendant quelques semaines (une organisation, pas un délai promis par Google). Une page prioritaire inaccessible se corrige tout de suite ; une variation de position se juge avec du recul, pas sur une journée.
+
+Le budget d’une refonte devrait inclure ces vérifications, pas seulement les nouvelles pages.
 
 ## Combien de temps garder une redirection 301
 
@@ -119,16 +131,29 @@ Plus longtemps qu’on ne le pense. Google recommande de conserver les redirecti
 
 Deux réflexes : **ne pas les supprimer lors d’un nettoyage**, car une redirection qui paraît inutile protège un lien posé par quelqu’un d’autre ; et **mettre à jour vos propres liens** (fiche Google, réseaux, signature, annuaires) pour ne pas dépendre du renvoi.
 
-## Exemple fictif : un menuisier refait son site
+## Relevé réel : les redirections de ce site le 09/12/2026
 
-Voici un exemple **fictif** : il ne décrit aucun client réel et sert seulement à illustrer la méthode. Imaginons un menuisier installé à Conflans-Sainte-Honorine. Son site a six ans. Il le fait refaire, avec de nouvelles pages et de nouvelles adresses : `/nos-travaux/` devient `/realisations/`, `/contact.html` devient `/contact/`.
+Voici le relevé de mon propre site, fait le 09/12/2026 vers 23 h 10 (UTC) avec l’outil en ligne de commande `curl` (version 8.5.0). Deux commandes par adresse : la première donne le premier code et sa destination, la seconde le code final et le nombre de sauts.
 
-- **Le problème** : le nouveau site est mis en ligne un vendredi, sans plan de redirection. Le lundi, le lien d’un annuaire d’artisans et celui d’un devis envoyé la semaine précédente mènent à une erreur.
-- **Le contrôle** : le menuisier tape l’ancienne adresse de ses réalisations dans une fenêtre privée. Il voit une erreur 404 et réclame un plan de redirection.
-- **La correction** : le prestataire liste les 22 adresses de l’ancien site, cherche pour chacune sa nouvelle page et pose des redirections permanentes côté serveur. Les pages sans équivalent renvoient une page d’erreur claire.
-- **Le suivi** : le menuisier teste ses dix pages principales et met à jour ses liens (fiche, annuaires, signature), puis surveille la Search Console quelques semaines. Les redirections sont conservées au moins un an.
+```sh
+curl -sS -o /dev/null -I -w '%{http_code} %{redirect_url}\n' http://www.williamdeazevedo.fr/
+curl -sS -o /dev/null -L -w '%{http_code} %{num_redirects} %{url_effective}\n' http://www.williamdeazevedo.fr/
+```
 
-C’est ce travail qui décide si le nouveau site prolonge la réputation de l’ancien ou en perd une partie.
+| Adresse testée | Premier code | Arrivée | Sauts |
+| --- | --- | --- | --- |
+| `http://williamdeazevedo.fr/` | 301 | `https://williamdeazevedo.fr/` | 1 |
+| `http://www.williamdeazevedo.fr/` | 301 | `https://williamdeazevedo.fr/` | 1 |
+| `https://www.williamdeazevedo.fr/` | 301 | `https://williamdeazevedo.fr/` | 1 |
+| `https://williamdeazevedo.fr/about` | 301 | `https://williamdeazevedo.fr/about/` | 1 |
+| `https://williamdeazevedo.fr/about/` | 200 | La page elle-même | 0 |
+| `http://www.williamdeazevedo.fr/blog/mon-premier-post` | 301 | `https://williamdeazevedo.fr/articles/premier-side-project-motivai/` | 2 |
+
+Ce qu’on en lit :
+
+- **Une seule adresse officielle.** Les variantes en `http`, avec `www` ou les deux arrivent sur la même adresse, en un seul saut et en 301.
+- **La barre finale compte.** `/about` et `/about/` sont deux adresses distinctes. Sans règle, l’hébergeur renvoyait la première vers la seconde en redirection temporaire (307) ; la règle ajoutée renvoie un 301.
+- **Une chaîne de deux sauts existe.** Une ancienne adresse du blog tapée en `http` avec `www` passe d’abord par sa version `https` sans `www`, puis vers l’article. C’est sous le maximum de trois sauts suggéré par Google, mais ce n’est pas le saut unique idéal. Je la laisse visible ici : c’est le cas typique d’une chaîne qui se forme sans qu’on la remarque.
 
 ## Que demander à votre prestataire
 
@@ -139,22 +164,19 @@ Avant de signer ou de valider une mise en ligne, posez ces questions :
 - Que deviennent les pages sans équivalent, et y a-t-il une seule étape entre chaque ancienne adresse et sa destination ?
 - Les versions http et https, avec et sans `www`, renvoient-elles toutes vers une seule adresse ?
 - Qui garde les redirections après la livraison, et pendant combien de temps ?
+- Recevrez-vous l’inventaire des pages, le tableau des redirections, le compte rendu des tests et un calendrier de suivi avec un responsable ?
 
 Un prestataire qui répond sans hésiter a pensé à ce que devient votre ancien site.
 
 ## Vos adresses changent : parlons-en
 
-Une refonte réussie se prépare avant la mise en ligne. Je crée et je refais des sites pour des artisans, des TPE et des indépendants à Achères, Poissy, Saint-Germain-en-Laye, Conflans-Sainte-Honorine et dans le reste des Yvelines, et aussi à distance. Lors d’une refonte, je liste les pages qui existent déjà et celles qui reçoivent des visites, je prépare les redirections, puis je les teste après la mise en ligne : ce travail est décrit dans la page [refonte de site internet](/refonte-site-internet/).
-
-Un site refait vite, sans cette préparation, peut être joli et ne rien rapporter : c’est [ce qui distingue un site générique d’un site travaillé](/articles/site-600-euros-vs-site-2000-euros/).
-
-Vous préparez un nouveau site ? Voyez la [création de site vitrine](/creation-site-vitrine/). Vous venez d’en changer et un doute vous reste ? Envoyez-moi l’adresse de votre ancien site : on regarde ensemble quelles adresses conserver.
+Lors d’une refonte, je liste les pages qui existent déjà et celles qui reçoivent des visites, je prépare les redirections puis je les teste après la mise en ligne : ce travail est décrit sur la page [refonte de site internet](/refonte-site-internet/). Vous venez de changer de site et un doute vous reste ? [Envoyez-moi l’adresse de votre ancien site](mailto:william.deazevedopro@gmail.com) : on regarde ensemble quelles adresses conserver.
 
 ## Questions fréquentes
 
 ### Mon nouveau site est en ligne sans redirections : est-il trop tard ?
 
-Non. Tant que Google et vos clients connaissent les anciennes adresses, une redirection posée aujourd’hui les ramène vers la bonne page. Plus vous attendez, plus de visiteurs tombent sur une erreur : demandez les redirections à votre prestataire.
+Non : tant que Google et vos clients connaissent les anciennes adresses, une redirection posée aujourd’hui les ramène vers la bonne page. Plus vous attendez, plus de visiteurs tombent sur une erreur.
 
 ### Comment retrouver les anciennes adresses si je n’ai pas de liste ?
 
@@ -174,10 +196,11 @@ Parce qu’il doit repasser sur chacune pour découvrir la redirection. Google p
 
 ### Faut-il prévenir Google après une refonte ?
 
-Il n’y a pas de demande à faire si le nom de domaine ne change pas : Google découvre les redirections en repassant sur les anciennes adresses. Il recommande en revanche de mettre à jour le sitemap, la liste des pages que le site lui déclare. C’est à prévoir avec votre prestataire au moment de la mise en ligne.
+Pas de demande à faire si le nom de domaine ne change pas : Google découvre les redirections en repassant sur les anciennes adresses. Il recommande en revanche d’envoyer le nouveau sitemap (voir plus haut).
 
 ## Sources officielles
 
 - [Google Search Central : la recherche Google et les redirections d’URL](https://developers.google.com/search/docs/crawling-indexing/301-redirects?hl=fr) : redirections permanentes et temporaires, côté serveur, cas d’usage, lu le 17/11/2026
-- [Google Search Central : migrer un site](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=fr) : mappage des adresses, chaînes, redirections vers l’accueil, erreurs fréquentes, durée de conservation, changement de domaine, lu le 17/11/2026
+- [Google Search Central : migrer un site](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes?hl=fr) : mappage des adresses, chaînes, redirections vers l’accueil, erreurs fréquentes (`noindex`, `robots.txt`), étapes de migration, durée de conservation, changement de domaine, lu le 17/11/2026 et relu le 09/12/2026
 - [MDN : 301 Moved Permanently](https://developer.mozilla.org/fr/docs/Web/HTTP/Reference/Status/301) : définition du code de réponse, lu le 17/11/2026
+- [Google Search Central : bloquer l’indexation avec `noindex`](https://developers.google.com/search/docs/crawling-indexing/block-indexing?hl=fr) : la page doit rester explorable pour que la règle soit vue, lu le 09/12/2026
