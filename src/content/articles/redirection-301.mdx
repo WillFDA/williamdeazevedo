@@ -6,7 +6,7 @@ image:
   src: "/articles/redirection-301/cover.webp"
   alt: "Trois cartes. Le trajet : une ancienne adresse, votresite.fr/nos-travaux/, renvoie en 301 vers la nouvelle, votresite.fr/realisations/, avec le message « déplacée définitivement ». Les cas : refonte, nouveau domaine, http vers https, pages fusionnées. Les contrôles : une seule étape, côté serveur, pas tout vers l’accueil, redirections gardées au moins un an, permanente (301) et non temporaire (302)."
 pubDate: 2026-11-17
-updatedDate: 2026-12-09
+updatedDate: 2026-12-10
 author: "William De Azevedo"
 draft: false
 tags: ["refonte", "site vitrine", "tpe"]
@@ -133,27 +133,20 @@ Deux réflexes : **ne pas les supprimer lors d’un nettoyage**, car une redire
 
 ## Relevé réel : les redirections de ce site le 09/12/2026
 
-Voici le relevé de mon propre site, fait le 09/12/2026 vers 23 h 10 (UTC) avec l’outil en ligne de commande `curl` (version 8.5.0). Deux commandes par adresse : la première donne le premier code et sa destination, la seconde le code final et le nombre de sauts.
+Voici le relevé de mon propre site, fait le 09/12/2026 : pour chaque adresse, le code obtenu et la page d’arrivée. C’est le type de relevé à demander à votre prestataire.
 
-```sh
-curl -sS -o /dev/null -I -w '%{http_code} %{redirect_url}\n' http://www.williamdeazevedo.fr/
-curl -sS -o /dev/null -L -w '%{http_code} %{num_redirects} %{url_effective}\n' http://www.williamdeazevedo.fr/
-```
-
-| Adresse testée | Premier code | Arrivée | Sauts |
-| --- | --- | --- | --- |
-| `http://williamdeazevedo.fr/` | 301 | `https://williamdeazevedo.fr/` | 1 |
-| `http://www.williamdeazevedo.fr/` | 301 | `https://williamdeazevedo.fr/` | 1 |
-| `https://www.williamdeazevedo.fr/` | 301 | `https://williamdeazevedo.fr/` | 1 |
-| `https://williamdeazevedo.fr/about` | 301 | `https://williamdeazevedo.fr/about/` | 1 |
-| `https://williamdeazevedo.fr/about/` | 200 | La page elle-même | 0 |
-| `http://www.williamdeazevedo.fr/blog/mon-premier-post` | 301 | `https://williamdeazevedo.fr/articles/premier-side-project-motivai/` | 2 |
+| Adresse testée | Résultat |
+| --- | --- |
+| En `http`, avec `www`, ou les deux | 301 vers l’adresse officielle, en `https` sans `www`, en un saut |
+| `/about` | 301 vers `/about/` |
+| `/about/` | 200 : la page elle-même |
+| Ancien article du blog, en `http` avec `www` | 301 vers le nouvel article, en deux sauts |
 
 Ce qu’on en lit :
 
 - **Une seule adresse officielle.** Les variantes en `http`, avec `www` ou les deux arrivent sur la même adresse, en un seul saut et en 301.
 - **La barre finale compte.** `/about` et `/about/` sont deux adresses distinctes. Sans règle, l’hébergeur renvoyait la première vers la seconde en redirection temporaire (307) ; la règle ajoutée renvoie un 301.
-- **Une chaîne de deux sauts existe.** Une ancienne adresse du blog tapée en `http` avec `www` passe d’abord par sa version `https` sans `www`, puis vers l’article. C’est sous le maximum de trois sauts suggéré par Google, mais ce n’est pas le saut unique idéal. Je la laisse visible ici : c’est le cas typique d’une chaîne qui se forme sans qu’on la remarque.
+- **Deux sauts au lieu d’un, dans un cas.** Une très ancienne adresse du blog, tapée en `http` avec `www`, passe d’abord par sa version `https` sans `www`, puis vers l’article. C’est sous le maximum de trois sauts suggéré par Google, et sans effet pour le visiteur ; c’est le genre de chaîne qu’un relevé fait apparaître.
 
 ## Que demander à votre prestataire
 

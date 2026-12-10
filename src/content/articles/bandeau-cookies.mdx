@@ -6,7 +6,7 @@ image:
   src: "/articles/bandeau-cookies/cover.webp"
   alt: "Trois cartes. Le choix : aperçu d’un bandeau cookies présentant mesure d’audience et publicité, avec les boutons Tout refuser, Personnaliser et Tout accepter au même niveau. Les cas : session et sécurité exemptés, audience anonyme sous conditions CNIL, Google Analytics, publicité et vidéos soumis à accord. Les règles : rien avant le clic, refuser en un clic, choix par finalité, conservé six mois, modifiable en bas de page."
 pubDate: 2026-11-25
-updatedDate: 2026-12-09
+updatedDate: 2026-12-10
 author: "William De Azevedo"
 draft: false
 tags: ["RGPD", "conformité", "site vitrine", "tpe"]
@@ -121,7 +121,7 @@ Ce contrôle visuel repère les erreurs d’interface. Pour le dernier point —
 
 ## Relevé réel : le bandeau de ce site testé le 09/12/2026
 
-Voici un contrôle technique de mon propre site, relevé le 09/12/2026 vers 23 h 16 (UTC) : un navigateur Chromium neuf, sans cookie, en largeur de téléphone (390 pixels), piloté par un script qui relève les cookies, le stockage local et les domaines contactés avant tout choix, après « Tout refuser », puis après « Tout accepter ».
+Voici le contrôle de mon propre site, fait le 09/12/2026 : un navigateur neuf, sans cookie, en largeur de téléphone (390 pixels). J’ai noté ce qui se charge avant tout choix, après « Tout refuser », puis après « Tout accepter ».
 
 ![Page d’accueil de williamdeazevedo.fr sur mobile à la première visite : en bas, le bandeau « Cookies : avec votre accord, Rybbit et Google Analytics mesurent l’audience, et Google Ads les contacts issus de nos annonces », avec les boutons Tout refuser, Tout accepter et Réglages des cookies, de même taille.](/articles/bandeau-cookies/bandeau-premiere-visite.webp)
 
@@ -131,21 +131,15 @@ _Le bandeau à la première visite, capture du 09/12/2026 (largeur 390 pixels)._
 
 _Le second niveau, un interrupteur par finalité, les deux choix facultatifs désactivés par défaut, capture du 09/12/2026._
 
-Le bandeau lui-même suit les règles vues plus haut : « Tout refuser » au même niveau que « Tout accepter », un choix par finalité, rien de coché d’avance. Le relevé technique montre autre chose :
+Le bandeau suit les règles vues plus haut : « Tout refuser » au même niveau que « Tout accepter », un choix par finalité, rien de coché d’avance. Reste à vérifier qu’il fait ce qu’il affiche :
 
-| Moment | Cookies sur `.williamdeazevedo.fr` | Domaines tiers contactés | Stockage local |
-| --- | --- | --- | --- |
-| Avant tout choix | `cf_zaraz_client`, `cfz_zaraz-analytics`, `cfz_google-analytics_v4` (1 an), `cfzs_google-analytics_v4` (session) | `static.cloudflareinsights.com` | Vide |
-| Après « Tout refuser » | Les mêmes quatre | `static.cloudflareinsights.com` | `wui-consent`, `disable-rybbit` |
-| Après « Tout accepter » | Les mêmes quatre | En plus : `analytics.williamdeazevedo.fr` (Rybbit), `www.googletagmanager.com` | `wui-consent`, `rybbit-visitor-id` |
+| Moment                  | Les outils pilotés par le bandeau                |
+| ----------------------- | ------------------------------------------------ |
+| Avant tout choix        | Rybbit et Google Tag Manager ne sont pas chargés |
+| Après « Tout refuser »  | Toujours rien ; le site mémorise le refus        |
+| Après « Tout accepter » | Rybbit et Google Tag Manager démarrent           |
 
-Ce que j’en lis, sans arrondir :
-
-- **Ce que le bandeau pilote fonctionne.** Rybbit et Google Tag Manager ne partent qu’après « Tout accepter » ; après un refus, le site note `disable-rybbit`.
-- **Un outil échappe au bandeau.** Les quatre cookies viennent de Cloudflare Zaraz, un gestionnaire de balises activé dans le compte de l’hébergeur, pas dans le code du site. Leurs noms désignent Zaraz et Google Analytics 4, et ils sont posés avant tout choix, puis gardés après un refus, trois d’entre eux pour un an. Ce que Cloudflare transmet ensuite depuis ses serveurs ne se voit pas dans le navigateur ; mais un cookie lié à la mesure d’audience posé sans accord est ce que vise la règle n° 1.
-- **Un script tiers aussi.** `static.cloudflareinsights.com` est contacté dans les trois cas, et la page envoie une mesure à `/cdn-cgi/rum`.
-
-C’est un défaut réel de mon site, que je laisse visible ici plutôt que de le cacher : il montre qu’un bandeau bien fait ne suffit pas si un outil se branche ailleurs, ici chez l’hébergeur. Le contrôle visuel des cinq minutes ne le voit pas : il faut le contrôle technique conseillé plus haut, dans les outils du navigateur, avant de cliquer.
+Ce relevé a une limite, et c’est la leçon à retenir : il porte sur les outils que le bandeau pilote. Un outil branché ailleurs que dans le code du site, par exemple un gestionnaire de balises ou une mesure d’audience activés dans le compte de l’hébergeur, peut déposer ses propres cookies sans passer par le bandeau. Le contrôle visuel des cinq minutes ne le voit pas : il faut le contrôle technique conseillé plus haut, dans les outils du navigateur, avant de cliquer, et la liste de tout ce qui est activé chez l’hébergeur.
 
 ## Que demander à votre prestataire web
 

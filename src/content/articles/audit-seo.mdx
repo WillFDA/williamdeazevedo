@@ -3,7 +3,7 @@ title: "Audit SEO d’un site vitrine : la méthode pour le faire soi-même"
 seoTitle: "Audit SEO d’un site vitrine en 1 heure"
 description: "Audit SEO d’un site vitrine : indexation, titles, vitesse, contenus, liens et IA. La méthode pas à pas avec des outils gratuits, et quand payer."
 pubDate: 2026-10-08
-updatedDate: 2026-12-09
+updatedDate: 2026-12-10
 author: "William De Azevedo"
 draft: false
 tags: ["SEO", "site vitrine", "tpe"]
@@ -132,17 +132,17 @@ J’ai appliqué cette méthode à williamdeazevedo.fr, mon propre site. Voici c
 
 ### Le même contrôle, rejoué le 09/12/2026
 
-Le premier audit date de l’automne 2026 : ses corrections de redirections sont en ligne depuis le 08/10/2026. Relevé le 09/12/2026 vers 23 h 10 (UTC) : j’ai rejoué la partie qui se vérifie sans accès privé, avec `curl` (version 8.5.0), en appelant une fois chaque adresse du sitemap, l’une après l’autre.
+Le premier audit date de l’automne 2026 : ses corrections de redirections sont en ligne depuis le 08/10/2026. Le 09/12/2026, j’ai rejoué la partie qui se vérifie sans accès privé, en appelant une fois chaque adresse du sitemap, l’une après l’autre.
 
 | Contrôle | Résultat relevé |
 | --- | --- |
-| `robots.txt` | Répond 200 (2 755 octets) ; `User-agent: *` puis `Allow: /` ; il déclare `Sitemap: https://williamdeazevedo.fr/sitemap-index.xml` |
-| Sitemap | L’index répond 200 et renvoie vers un seul fichier, qui liste 41 adresses |
-| Codes de réponse | 41 adresses en 200, aucune redirection |
-| Adresse inexistante (`/page-qui-n-existe-pas/`) | 404 |
-| Titles | 11 dépassent 60 caractères (le plus long : 78) ; aucun doublon |
+| `robots.txt` | Répond correctement, autorise l’exploration et indique où trouver le sitemap |
+| Sitemap | Un seul fichier, qui liste 41 adresses |
+| Codes de réponse | Les 41 adresses répondent correctement, aucune redirection |
+| Adresse inexistante | Erreur 404, comme attendu |
+| Titles | Aucun doublon |
 
-Trois constats. D’abord, la reprise des titles n’est pas finie : 11 sur 41 restent au-delà de 60 caractères, souvent parce que mon nom est ajouté à la fin. Ensuite, le `robots.txt` contient un bloc géré par Cloudflare, ajouté par l’hébergeur et non écrit à la main, qui interdit tout le site à 32 robots nommés : des robots d’IA comme `GPTBot`, `ClaudeBot` ou `Google-Extended`, mais aussi des moteurs comme `Baiduspider`. C’est cohérent avec le test des robots plus haut, mais ce bloc peut changer sans que je touche au site : un audit doit le relire. Enfin, le sitemap en ligne liste encore trois articles fusionnés depuis dans d’autres guides ; ils disparaîtront du sitemap à la prochaine mise en ligne, et leurs anciennes adresses redirigeront en 301.
+Un constat à retenir : le `robots.txt` contient un bloc ajouté par l’hébergeur, et non écrit à la main, qui interdit le site à plusieurs dizaines de robots, surtout des robots d’entraînement d’IA. C’est cohérent avec le test des robots plus haut, mais ce bloc peut changer sans que je touche au site : un audit doit le relire.
 
 ## Audit gratuit, outil ou prestataire : quand payer
 

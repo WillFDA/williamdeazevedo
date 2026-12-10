@@ -6,7 +6,7 @@ image:
   src: "/articles/adresse-mail-professionnelle/cover.webp"
   alt: "Trois cartes. L’adresse : sur le devis, une adresse en gmail barrée, puis contact@votreentreprise.fr, au même nom que le site www.votreentreprise.fr. Les réglages, dans la zone DNS du domaine : MX pour recevoir, SPF pour les serveurs autorisés, DKIM pour un message signé, DMARC contre les imitations, pour moins de risque de spam. Les réflexes : domaine à votre nom, renouvellement suivi, double authentification, boîtes pro et perso séparées, et un rappel : en janvier 2027, Gmail arrête « Envoyer en tant que » pour les adresses tierces."
 pubDate: 2026-11-12
-updatedDate: 2026-12-09
+updatedDate: 2026-12-10
 author: "William De Azevedo"
 draft: false
 faq:
@@ -148,34 +148,40 @@ Votre boîte reçoit vos devis, vos factures, et les liens de réinitialisation 
 - **la double authentification**, quand votre fournisseur la propose : un code demandé à chaque connexion depuis un nouvel appareil ;
 - **un coup d’œil, de temps en temps, aux règles de redirection** et à l’historique des connexions : une règle que vous n’avez pas créée est l’un des signes de piratage cités par Cybermalveillance.gouv.fr, qui détaille aussi les étapes à suivre si cela arrive.
 
-## Relevé réel : les réglages e-mail de ce site le 09/12/2026
+## Vérifier vos réglages vous-même, en cinq minutes
 
-Voici les réglages publiés par le domaine de ce site (relevé le 09/12/2026 vers 23 h 10 UTC avec l’outil `dig` 9.18, qui interroge l’annuaire du domaine, le DNS) :
+Pas besoin d’outil technique : Gmail indique, pour chaque message reçu, s’il a pu vérifier d’où il vient.
 
-```sh
-dig +noall +answer williamdeazevedo.fr MX                     # qui reçoit les e-mails
-dig +noall +answer williamdeazevedo.fr TXT                    # SPF s'il existe
-dig +noall +answer _dmarc.williamdeazevedo.fr TXT             # DMARC
-dig +noall +answer google._domainkey.williamdeazevedo.fr TXT  # DKIM, pour un sélecteur donné
-```
+1. Depuis votre adresse professionnelle, envoyez un message à une adresse Gmail, la vôtre ou celle d’un proche.
+2. Ouvrez ce message dans l’application Gmail et appuyez sur « Afficher les détails ».
+3. Lisez les lignes « Envoyé par » et « Signé par ».
 
-| Réglage | Réponse obtenue | Ce que cela veut dire |
-| --- | --- | --- |
-| MX | Aucune ligne | Le domaine n’annonce aucun serveur de réception |
-| TXT (SPF) | Une seule ligne : `google-site-verification=…` | C’est la preuve de propriété pour la Search Console, pas un SPF |
-| DMARC | Aucune ligne | Aucune consigne pour un message qui imiterait le domaine |
-| DKIM | Aucune ligne sur 17 sélecteurs courants (`google`, `default`, `selector1`, `s1`…) | Aucune signature trouvée ; une clé publiée sous un autre nom resterait invisible à ce test |
+| Ce que vous voyez | Ce que cela veut dire |
+| --- | --- |
+| « Envoyé par » et « Signé par » affichent votre nom de domaine | Le message est reconnu comme venant de chez vous |
+| Elles affichent un autre nom, celui d’un hébergeur ou d’un outil | Le message part, mais pas au nom de votre domaine : demandez à votre prestataire de régler SPF et DKIM |
+| Un point d’interrogation à côté de votre nom | Gmail n’a pas pu vérifier le message : SPF et DKIM sont absents ou mal réglés |
 
-Pour écarter une erreur de cache, j’ai reposé les mêmes questions directement aux serveurs de noms du domaine, chez Cloudflare (`dig @lola.ns.cloudflare.com +norec`) : réponse `NOERROR` avec zéro ligne pour MX et DMARC. Le domaine existe, ces réglages n’y sont simplement pas.
+D’après l’aide de Gmail, un message non vérifié n’est pas forcément du spam, mais ces messages ont « de grandes chances d’être rejetés ». Refaites ce test après chaque changement : nouvel hébergeur, nouveau logiciel de devis, nouveau formulaire de contact.
 
-Ce que j’en lis, sans arrondir : ce domaine ne sert pas à l’e-mail, et l’adresse de contact affichée sur ce site est une adresse Gmail. C’est l’écart que cet article déconseille, et je le laisse visible. Le relevé montre aussi un second point : un domaine qui n’envoie pas d’e-mail devrait l’annoncer, pour qu’on ne puisse pas l’imiter facilement. Le guide du gouvernement britannique pour ces domaines recommande quatre lignes :
+Si vous préférez un contrôle par nom de domaine, Google propose aussi un outil gratuit, [Check MX](https://toolbox.googleapps.com/apps/checkmx/) : vous saisissez votre domaine, il interroge vos réglages et signale ce qui manque. Montrez le résultat à votre prestataire, il saura le lire.
 
-- un SPF `v=spf1 -all` : aucun serveur n’est autorisé à envoyer au nom du domaine ;
-- un DMARC `p=reject` : les messages qui l’imitent doivent être rejetés ;
-- une clé DKIM vide ;
-- un « MX nul » (priorité `0`, valeur `.`), défini par la norme RFC 7505 : le domaine n’accepte aucun e-mail.
+## Exemple réel : mon propre domaine, avant et après
 
-Sur ce domaine, aucune de ces quatre lignes n’est publiée le jour du relevé. Le jour où une adresse à ce nom sera créée, ce sont les vrais MX, SPF, DKIM et DMARC du fournisseur qui les remplaceront.
+Le nom de domaine de ce site ne sert pas à l’e-mail : aucune boîte n’y est rattachée. En préparant cet article, j’ai regardé ce qu’il annonçait aux messageries. Réponse : rien. Et « rien » n’est pas une protection : sans consigne, quelqu’un peut envoyer des messages qui affichent ce nom.
+
+Le guide du gouvernement britannique sur les domaines sans e-mail recommande quatre réglages. Je les ai fait ajouter le 10/12/2026.
+
+| Réglage                | Le 09/12/2026 → le 10/12/2026             |
+| ---------------------- | ----------------------------------------- |
+| Qui reçoit (MX)        | Rien → « Personne »                       |
+| Qui peut envoyer (SPF) | Rien → « Aucun serveur »                  |
+| Signature (DKIM)       | Rien → clé vide, aucune signature valable |
+| Consigne (DMARC)       | Rien → « Rejeter »                        |
+
+Résultat : une messagerie qui reçoit un message au nom de ce domaine sait désormais qu’il est faux, et qu’elle doit le refuser. Le jour où une adresse à ce nom sera créée, les réglages du fournisseur de messagerie remplaceront ceux-ci.
+
+Ce que vous pouvez en retenir pour le vôtre : un domaine sans boîte e-mail se protège aussi. Vous en avez peut-être un, réservé pour protéger votre marque ou gardé d’une ancienne activité. Le réglage prend quelques minutes à la personne qui gère votre zone DNS. Demandez-lui : **« Mes domaines sans e-mail sont-ils protégés contre l’usurpation ? »**
 
 ## Votre site et votre adresse pro : parlons-en
 
@@ -216,8 +222,9 @@ Deux causes à regarder d’abord : des réglages SPF, DKIM ou DMARC absents ou
 - [Aide Gmail : consignes pour les expéditeurs de messages](https://support.google.com/a/answer/81126?hl=fr) (exigences depuis le 1er février 2024), lu le 12/11/2026
 - [Aide Google Workspace : à propos des méthodes d’authentification](https://support.google.com/a/answer/10583557?hl=fr), lu le 12/11/2026
 - [Aide Gmail : modifications apportées à la prise en charge des comptes de messagerie tiers](https://support.google.com/mail/answer/17101213?hl=fr) (janvier 2027), lu le 09/12/2026
-- [GOV.UK : Protect domains that do not send email](https://www.gov.uk/guidance/protect-domains-that-dont-send-email) (en anglais) : SPF `-all`, DMARC `reject`, DKIM vide et MX nul pour un domaine sans e-mail, lu le 09/12/2026
-- [IETF, RFC 7505 : A "Null MX" No Service Resource Record](https://www.rfc-editor.org/rfc/rfc7505.html) (en anglais) : le MX nul d’un domaine qui n’accepte aucun e-mail, lu le 09/12/2026
+- [GOV.UK : Protect domains that do not send email](https://www.gov.uk/guidance/protect-domains-that-dont-send-email) (en anglais) : SPF, DMARC, DKIM et MX d’un domaine sans e-mail, lu le 09/12/2026
+- [Aide Gmail : contrôler l’authentification d’un message](https://support.google.com/mail/answer/180707?hl=fr), lu le 10/12/2026
+- [Google Admin Toolbox : Check MX](https://toolbox.googleapps.com/apps/checkmx/), consulté le 10/12/2026
 - [Cloudflare : qu’est-ce qu’un enregistrement DNS MX ?](https://www.cloudflare.com/fr-fr/learning/dns/dns-records/dns-mx-record/), lu le 12/11/2026
 - [Cybermalveillance.gouv.fr : que faire en cas de piratage d’une boîte mail ?](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/que-faire-en-cas-de-piratage-de-boite-mail), lu le 12/11/2026
 - [Cybermalveillance.gouv.fr : la sécurité des usages pro-perso](https://www.cybermalveillance.gouv.fr/medias/2019/11/Fiche-pratique_usages-pro-perso.pdf), lu le 12/11/2026
