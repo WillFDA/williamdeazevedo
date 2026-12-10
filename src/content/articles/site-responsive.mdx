@@ -6,7 +6,7 @@ image:
   src: "/articles/site-responsive/cover.webp"
   alt: "Trois cartes. Le même site, trois écrans, un contenu : un ordinateur, une tablette et un téléphone affichent les mêmes blocs, sur trois colonnes, puis deux, puis une seule. Le test, comme un client, sur votre téléphone : compris en haut de l’écran, appel en un geste, menu qui s’ouvre, formulaire qui s’envoie, photos nettes, rien ne dépasse sur le côté. Les outils, pour confirmer : mode Appareil de Chrome, PageSpeed Insights sur mobile, largeur de 320 px sans défilement, texte agrandi à 200 %, et un rappel : le test mobile de Google est retiré."
 pubDate: 2026-11-11
-updatedDate: 2026-12-09
+updatedDate: 2026-12-10
 author: "William De Azevedo"
 draft: false
 tags: ["refonte", "site vitrine", "tpe", "artisan"]
@@ -126,7 +126,7 @@ Si vous hésitez sur l’outil, l’article [Wix ou WordPress (ou sur mesure)](/
 
 ## Test réel : deux sites mesurés le 09/12/2026
 
-J’ai passé ce contrôle sur deux sites que j’ai réalisés : le mien et celui de [SARL LE FELLIC](/realisations/le-fellic/), relevé le 09/12/2026 entre 23 h 11 et 23 h 19 UTC. Méthode : Lighthouse 12.8.2 en mode mobile (débit simulé), trois passages sur chaque page d’accueil et score médian retenu ; puis Chromium piloté par script à 320 pixels de large, à l’équivalent d’un zoom à 200 % (fenêtre de 1 280 × 800 vue à 640 × 400 pixels CSS) et au clavier à 1 280 × 800.
+J’ai passé ce contrôle sur deux sites que j’ai réalisés : le mien et celui de [SARL LE FELLIC](/realisations/le-fellic/), le 09/12/2026. Méthode : Lighthouse, l’outil de mesure de Google, en mode mobile, trois passages sur chaque page d’accueil et score médian retenu ; puis un contrôle à 320 pixels de large, au zoom à 200 % et au clavier.
 
 ![Page d’accueil de LE FELLIC à 320 pixels : logo au casque de chantier, « Maître d’œuvre d’exécution & OPC », bouton orange « Parlons de votre projet », rien ne dépasse à droite.](/articles/site-responsive/lefellic-320.webp)
 
@@ -145,17 +145,13 @@ _Ce site à 320 pixels de large, capture du 09/12/2026._
 | Taille du texte courant | 16 px | 16 px |
 | Contraste du premier paragraphe | 14,85:1 | 5,88:1 (dates des articles : 5,43:1) |
 
-Les scores sont proches ; le contrôle manuel a trouvé sur mon site ce qu’ils ne disent pas :
+Les scores sont proches, mais ils ne disent pas tout. Le contrôle manuel les complète :
 
-- **Un attribut mal placé** coûte les 4 points d’accessibilité : un intitulé `aria-label="Points clés"` posé sur un simple bloc sans rôle, que les lecteurs d’écran ne sont pas tenus d’annoncer.
-- **À 200 %**, rien ne déborde, mais le bouton flottant « Contact par e-mail » recouvre la fin d’une ligne du titre principal (le mot « et », sur 17 pixels de large) : le chevauchement que vise RGAA 10.4. Le score ne le voit pas.
-- **Au clavier**, la première tabulation affiche « Aller au contenu principal », la deuxième atteint « Demander un devis », et les 15 premiers arrêts ont un contour visible de 2 pixels. Mais le bandeau cookies arrive en fin de parcours : 27 appuis sur Tab avant « Tout refuser ».
+- **À 320 pixels et au zoom à 200 %**, rien ne déborde, sur les deux sites.
+- **Au clavier**, sur mon site, la première tabulation affiche « Aller au contenu principal », la deuxième atteint « Demander un devis », et les 15 premiers arrêts ont un contour visible de 2 pixels.
+- **Ce que le score ne voit pas** : un élément fixe qui en recouvre un autre au zoom, ou une fenêtre qu’on n’atteint qu’après de nombreux appuis sur Tab. Ces défauts ne se trouvent qu’à la main.
 
-![Page d’accueil de ce site à l’équivalent d’un zoom à 200 % : le titre occupe toute la largeur et le bouton rond d’e-mail, fixé en bas à droite, cache la fin d’une ligne du titre.](/articles/site-responsive/williamdeazevedo-zoom200.webp)
-
-_Ce site à l’équivalent d’un zoom à 200 %, capture du 09/12/2026 : le bouton d’e-mail, en bas à droite, masque la fin de la ligne « rapides, accessibles et »._
-
-Ces trois points sont notés pour correction : c’est la liste type à envoyer à un prestataire (page, écran, constat).
+Chaque écart se note de la même façon : page, écran, constat. C’est la liste type à envoyer à un prestataire.
 
 ## Un site qui rassure aussi sur téléphone : parlons-en
 

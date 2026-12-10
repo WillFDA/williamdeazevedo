@@ -6,6 +6,7 @@ image:
   src: "/articles/site-pas-sur-google/cover.webp"
   alt: "Le diagnostic en quatre cartes : la recherche site: dans Google, l’inspection d’URL dans Search Console, les blocages techniques à vérifier, et les liens qui mènent Google jusqu’à vos pages."
 pubDate: 2026-10-20
+updatedDate: 2026-12-10
 author: "William De Azevedo"
 draft: false
 tags: ["SEO", "indexation", "Search Console", "tpe"]
@@ -109,14 +110,13 @@ Mon propre site, williamdeazevedo.fr, a ce problème. Voici l’état relevé da
 | --- | --- | --- |
 | Indexée | 14 | L’accueil, les pages de services, la liste des articles et deux articles anciens |
 | Détectée, actuellement non indexée | 6 | Surtout des articles, dont celui sur l’audit SEO |
-| Google ne reconnaît pas cette URL | 10 | Sept articles, surtout les plus récents, et trois pages de réalisations très courtes |
+| Google ne reconnaît pas cette URL | 10 | Sept articles, surtout les plus récents, et trois pages de réalisations |
 | Explorée, actuellement non indexée | 0 | Aucune |
 
 **La cause probable.** La page qui liste mes articles, `/articles/`, n’avait pas été explorée depuis le 26 septembre. Or, en dehors du sitemap, c’est par elle et par les liens entre articles que Google pouvait découvrir les nouveaux. La page d’accueil, elle, avait été explorée le jour même, mais elle ne contenait aucun lien vers un article. Autrement dit : Google passait bien, mais il ne descendait pas jusqu’aux articles. Exactement le cas des sites « peu reliés » décrit plus haut.
 
-**Ce que je prévois de corriger.** Au moment où j’écris, ces corrections ne sont pas encore en ligne :
+**Les corrections.** La première est en ligne : un bloc « Derniers articles » sur la page d’accueil, pour que cette page, que Google explore souvent, mène directement aux articles. Les trois autres étaient prévues au moment du relevé :
 
-- un bloc « Derniers articles » sur la page d’accueil, pour que cette page, que Google explore souvent, mène directement aux articles ;
 - davantage de liens depuis mes pages de services vers les articles qui en reçoivent peu ;
 - des demandes d’indexation dans Search Console pour une dizaine d’adresses prioritaires, dont la liste des articles ;
 - des pages de réalisations plus complètes, avant d’en demander l’indexation.
