@@ -110,6 +110,7 @@ export const articleServices: Record<string, string[]> = {
   "rgpd-formulaire-de-contact": ["refonte-site-internet"],
   "seo-local": ["creation-site-internet-artisan"],
   "site-600-euros-vs-site-2000-euros": ["creation-site-vitrine"],
+  "site-non-securise": ["refonte-site-internet"],
   "site-one-page": ["creation-site-vitrine"],
   "site-pas-sur-google": ["refonte-site-internet"],
   "site-responsive": ["refonte-site-internet"],
