@@ -24,6 +24,7 @@ const slugs = [
   "maquette-site-web",
   "rgpd-formulaire-de-contact",
   "seo-local",
+  "site-non-securise",
   "site-pas-sur-google",
   "site-responsive",
   "adresse-mail-professionnelle",
@@ -324,7 +325,6 @@ if (!drafts.has("exemples-sites-vitrines")) {
 const removed = [
   ["tester-accessibilite-site-web", "site-responsive"],
   ["landing-page", "site-one-page"],
-  ["site-non-securise", "maintenance-site-web"],
   ["refonte-seo"],
   ["site-internet-artisan-contenus"],
   ["cout-site-internet-par-mois"],
@@ -374,7 +374,17 @@ for (const [slug, target] of removed) {
     );
   }
 }
+// Workers applies _redirects before serving assets: a rule on a published
+// article would make it unreachable.
+for (const { slug, status } of evidence) {
+  if (status !== "published") continue;
+  const path = `/articles/${slug}/`;
+  assert.ok(
+    !redirects.some(([source]) => source === path || source === path.slice(0, -1)),
+    `${slug}: published article must not be redirected`
+  );
+}
 console.table(evidence);
 console.log(
-  `PASS: ${slugs.length - drafts.size} published article(s) checked (unique MD/MDX sources, listing, sitemap, canonical, schemas, OG covers, local links, enrichments) and ${drafts.size} draft(s) kept out of the build; ${removed.length} removed article(s) absent, with their 301 redirects.`
+  `PASS: ${slugs.length - drafts.size} published article(s) checked (unique MD/MDX sources, listing, sitemap, canonical, schemas, OG covers, local links, enrichments, no redirect) and ${drafts.size} draft(s) kept out of the build; ${removed.length} removed article(s) absent, with their 301 redirects.`
 );
