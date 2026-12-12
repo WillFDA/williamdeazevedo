@@ -6,12 +6,7 @@ import type {
     ServiceBentoItem,
     ServiceBentoVariant,
 } from "@/data/serviceBento";
-import BentoVisualArtisan from "./BentoVisualArtisan.astro";
-import BentoVisualFrontend from "./BentoVisualFrontend.astro";
-import BentoVisualProfessional from "./BentoVisualProfessional.astro";
-import BentoVisualRefonte from "./BentoVisualRefonte.astro";
-import BentoVisualSeo from "./BentoVisualSeo.astro";
-import BentoVisualVitrine from "./BentoVisualVitrine.astro";
+import BentoIllustration from "./BentoIllustration.astro";
 
 type Props = {
     class?: string;
@@ -60,6 +55,17 @@ const sceneScaleClasses: Record<ServiceBentoVariant, string> = {
     wide: "",
 };
 
+/** Les zones basses montrent l'illustration d'un peu plus près. */
+const illustrationClasses: Record<ServiceBentoVariant, string> = {
+    feature: "",
+    related: "",
+    relatedCompact: "scale-110",
+    relatedFeature: "",
+    small: "scale-110",
+    support: "",
+    wide: "scale-110",
+};
+
 const descriptionWidthClasses: Record<ServiceBentoVariant, string> = {
     feature: "max-w-md",
     related: "max-w-lg",
@@ -78,6 +84,7 @@ const descriptionClasses = descriptionWidthClasses[variant];
             "group relative flex w-full flex-col overflow-hidden rounded-4xl border-[0.5px] border-[#ECEDF1] bg-white text-gray-900 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500",
             cardClasses[variant],
         ]}
+        data-bento-card
         href={item.href}
     >
         <div
@@ -88,12 +95,10 @@ const descriptionClasses = descriptionWidthClasses[variant];
                 sceneScaleClasses[variant],
             ]}
         >
-            {item.visual === "artisan" && <BentoVisualArtisan />}
-            {item.visual === "frontend" && <BentoVisualFrontend />}
-            {item.visual === "professional" && <BentoVisualProfessional />}
-            {item.visual === "refonte" && <BentoVisualRefonte />}
-            {item.visual === "seo" && <BentoVisualSeo />}
-            {item.visual === "vitrine" && <BentoVisualVitrine />}
+            <BentoIllustration
+                class={`absolute inset-0 size-full ${illustrationClasses[variant]}`}
+                visual={item.visual}
+            />
         </div>
 
         <div class="relative z-10 flex flex-1 flex-col px-6 pt-6 pb-6 sm:px-7">

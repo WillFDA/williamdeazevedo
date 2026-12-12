@@ -1,0 +1,196 @@
+---
+import type { ServiceBentoVisual } from "@/data/serviceBento";
+import {
+    getIllustrationScene,
+    ILLUSTRATION_VIEW_BOX,
+} from "./illustrations";
+
+/**
+ * Illustration isométrique au trait d'une carte bento, purement décorative.
+ * La scène est calculée au build (voir illustrations.ts) : c'est l'image fixe,
+ * complète sans JavaScript ou avec `prefers-reduced-motion`.
+ * `ServicesBentoAnimations.astro` l'anime avec Motion, pièce par pièce
+ * (`data-part`), tant que l'illustration est à l'écran.
+ */
+type Props = {
+    class?: string;
+    visual: ServiceBentoVisual;
+};
+
+const { class: className, visual } = Astro.props as Props;
+const scene = getIllustrationScene(visual);
+
+const clipId = (index: number) =>
+    `bento-clip-${visual}-${index}-${Math.random().toString(36).slice(2, 8)}`;
+
+const parts = scene.map((part, index) => ({
+    ...part,
+    attributes: Object.fromEntries(
+        Object.entries(part.data ?? {}).map(([key, value]) => [
+            `data-${key}`,
+            value,
+        ]),
+    ),
+    clipId: part.clip ? clipId(index) : undefined,
+}));
+---
+
+<svg
+    aria-hidden="true"
+    class:list={["bento-illustration", className]}
+    data-bento-illustration={visual}
+    fill="none"
+    focusable="false"
+    viewBox={ILLUSTRATION_VIEW_BOX}
+    xmlns="http://www.w3.org/2000/svg"
+>
+    {
+        parts.map((part) => {
+            const group = (
+                <g
+                    data-part={part.name}
+                    opacity={part.ghost ? 0 : undefined}
+                    {...part.attributes}
+                >
+                    {part.shapes.map((shape) => {
+                        if (shape.kind === "poly") {
+                            return (
+                                <polygon
+                                    class={`tone-${shape.tone}`}
+                                    points={shape.points}
+                                />
+                            );
+                        }
+                        if (shape.kind === "line") {
+                            return (
+                                <line
+                                    class={`tone-${shape.tone}`}
+                                    x1={shape.x1}
+                                    x2={shape.x2}
+                                    y1={shape.y1}
+                                    y2={shape.y2}
+                                />
+                            );
+                        }
+                        return (
+                            <ellipse
+                                class={`tone-${shape.tone}`}
+                                cx={shape.cx}
+                                cy={shape.cy}
+                                rx={shape.rx}
+                                ry={shape.ry}
+                            />
+                        );
+                    })}
+                </g>
+            );
+            if (!part.clipId) return group;
+            return (
+                <g clip-path={`url(#${part.clipId})`}>
+                    <clipPath id={part.clipId}>
+                        <polygon points={part.clip} />
+                    </clipPath>
+                    {group}
+                </g>
+            );
+        })
+    }
+</svg>
+
+<style>
+    .bento-illustration {
+        --bento-ink: var(--color-gray-900);
+        --bento-accent: var(--color-blue-500);
+        --bento-card: var(--color-white);
+        --bento-face: var(--color-gray-50);
+        display: block;
+        overflow: visible;
+    }
+
+    .bento-illustration :is(polygon, line, ellipse) {
+        stroke-linejoin: round;
+        stroke-width: 1;
+        vector-effect: non-scaling-stroke;
+    }
+
+    .tone-line {
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.8;
+    }
+
+    .tone-dim {
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.28;
+    }
+
+    .tone-guide {
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.1;
+    }
+
+    .tone-dash {
+        stroke: var(--bento-ink);
+        stroke-dasharray: 1 4;
+        stroke-linecap: round;
+        stroke-opacity: 0.55;
+    }
+
+    .tone-zone {
+        stroke: var(--bento-accent);
+        stroke-dasharray: 3 4;
+        stroke-linecap: round;
+    }
+
+    .tone-card {
+        fill: var(--bento-card);
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.8;
+    }
+
+    .tone-face {
+        fill: var(--bento-face);
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.45;
+    }
+
+    .tone-handle {
+        fill: var(--bento-card);
+        stroke: var(--bento-ink);
+    }
+
+    .tone-spark {
+        fill: var(--bento-accent);
+    }
+
+    .tone-solid {
+        fill: var(--bento-ink);
+    }
+
+    .tone-soft {
+        fill: var(--bento-ink);
+        fill-opacity: 0.13;
+    }
+
+    .tone-accent {
+        fill: var(--bento-accent);
+        stroke: var(--bento-ink);
+        stroke-opacity: 0.8;
+    }
+
+    .tone-pulse {
+        stroke: var(--bento-accent);
+        stroke-width: 1.5;
+    }
+
+    .tone-cursor {
+        fill: var(--bento-ink);
+        stroke: var(--bento-card);
+        stroke-width: 1.5;
+    }
+
+    /* Les mises à l'échelle de Motion partent du centre de chaque pièce. */
+    [data-part] {
+        transform-box: fill-box;
+        transform-origin: center;
+    }
+</style>

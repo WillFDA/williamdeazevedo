@@ -7,8 +7,10 @@ import {
   utils,
 } from "animejs";
 
-// Petite couche commune au-dessus d'anime.js (seule bibliothèque d'animation
-// du site, ~7 Ko gzip contre ~44 Ko pour GSAP + ScrollTrigger).
+// Petite couche commune au-dessus d'anime.js (bibliothèque d'animation du
+// site, ~7 Ko gzip contre ~44 Ko pour GSAP + ScrollTrigger). Seule exception :
+// les illustrations des bento services, animées avec Motion
+// (src/scripts/animations/bento/, chargé uniquement sur les pages concernées).
 // Chaque composant décrit ses étapes ; ce module gère l'état initial,
 // le déclenchement au scroll, le nettoyage des styles inline et
 // prefers-reduced-motion.
