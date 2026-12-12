@@ -380,7 +380,9 @@ for (const { slug, status } of evidence) {
   if (status !== "published") continue;
   const path = `/articles/${slug}/`;
   assert.ok(
-    !redirects.some(([source]) => source === path || source === path.slice(0, -1)),
+    !redirects.some(
+      ([source]) => source === path || source === path.slice(0, -1)
+    ),
     `${slug}: published article must not be redirected`
   );
 }
