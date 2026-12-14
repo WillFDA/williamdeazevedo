@@ -1,0 +1,145 @@
+---
+title: "One (onestack.dev) : un seul code pour votre site et votre application mobile ?"
+seoTitle: "One (onestack.dev) : le framework React web et mobile"
+description: "One, le framework React de onestack.dev, promet un seul code pour le web, iOS, Android et le Mac. Ce qu’il fait, ses chiffres, ses limites, et quand l’envisager."
+image:
+  src: "/articles/onestack-framework-one/cover.webp"
+  alt: "Trois cartes. Un seul code : le même code React pour le web, l’iPhone et l’iPad, Android, le Mac et Linux. Les chiffres publiés par l’éditeur en décembre 2026 : lancement sur iPad en 390 ms contre 1 682 ms pour React Native, 44,2 Mo de mémoire contre 148,7, mais une application iOS de 32,4 Mo contre 6,23 Mo et 24,7 % de saccades au défilement sur Android contre 2,1 %. Le verdict : version 3 très récente, petite communauté, licence MIT gratuite, migration possible depuis React Native écran par écran."
+pubDate: 2026-12-14
+author: "William De Azevedo"
+draft: false
+tags: ["application métier", "développement", "tpe"]
+---
+
+import PreparationChecklist from "../../components/articles/PreparationChecklist.astro";
+
+**One est un framework (une boîte à outils pour développeurs) qui permet d’écrire une seule fois le code d’une application avec React, puis de la sortir sur le web, sur iPhone, sur Android, sur Mac et sur Linux. Sa version 3, publiée par étapes depuis début décembre 2026, va plus loin que React Native : elle compile l’application en code machine et affiche de vrais composants natifs. Les chiffres publiés sont impressionnants, mais l’outil change presque tous les jours.** Pour un projet d’entreprise, c’est une piste à suivre de près, pas encore un choix par défaut.
+
+Si vous êtes chef d’entreprise et qu’on vous parle d’« une application et un site avec le même code », cet article vous explique ce que cela veut dire, ce que One apporte, et les questions à poser avant de vous lancer. Si vous êtes développeur, vous y trouverez un résumé daté de la documentation et des mesures publiées.
+
+## One, c’est quoi exactement ?
+
+One est un projet open source (code public, licence MIT) publié sur [onestack.dev](https://onestack.dev/). Il est porté par l’équipe de Tamagui, une bibliothèque d’interface connue dans le monde React Native. Le site explique que One est né de leur expérience des applications multiplateformes, notamment avec Tamagui Takeout et chez Uniswap.
+
+Le principe tient en une phrase : **un seul code React pour toutes les cibles**. Aujourd’hui, une entreprise qui veut un site et une application paie souvent deux développements : un pour le navigateur, un pour les téléphones. Les frameworks dits « cross-platform » (multiplateformes) cherchent à réduire cette double facture. React Native, lancé par Meta, est le plus connu côté React ; One se présente comme une façon plus rapide et plus complète de créer ces applications.
+
+Le dépôt GitHub du projet existe depuis octobre 2023 et comptait **4 745 étoiles** (un indicateur de popularité chez les développeurs) le 14/12/2026.
+
+## One parmi les frameworks React
+
+React lui-même est une **bibliothèque** : elle sert à construire des interfaces, mais pas une application entière. Pour démarrer un projet, la documentation officielle de React recommande de passer par un **framework React**, qui ajoute les pages, le chargement des données et la mise en ligne. Elle cite notamment :
+
+| Framework React | Cible principale | Maintenu par |
+| --- | --- | --- |
+| Next.js | Sites et applications web | Vercel |
+| React Router | Sites et applications web | Shopify |
+| Expo | Applications iOS et Android, et web, avec React Native | Expo |
+| One | Web, iOS, Android, macOS et Linux depuis le même code | L’équipe de Tamagui |
+
+One ne figure pas dans la liste de React : c’est un projet indépendant. Il vise la même promesse qu’Expo, une seule base de code pour le web et le mobile, mais avec son propre moteur au lieu de React Native.
+
+## Ce qui change avec One 3
+
+La version 2 de One reposait sur React Native et sur Vite, un outil de construction de sites. La version 3 change de moteur. D’après la documentation officielle :
+
+- **Bun fait tout le travail** : Bun est un moteur JavaScript récent. Il assemble le code web et mobile depuis un seul dossier, sans les outils habituels de React Native (Metro, Babel) ni Vite.
+- **Le code est compilé en code machine** pour les versions publiées, au lieu d’être interprété au lancement. C’est ce qui explique une bonne partie des gains de vitesse annoncés.
+- **Les vrais composants du système sont affichés** : sur iPhone, les boutons et listes d’iOS (UIKit, SwiftUI) ; sur Android, ceux de Material 3 et Jetpack Compose ; sur Mac et Linux, ceux d’AppKit et GTK. Pas de page web déguisée en application.
+- **Le web reste du web** : sur navigateur, One affiche du HTML classique, avec un rendu côté serveur, une page générée à l’avance ou une application chargée dans le navigateur, au choix pour chaque page. C’est important pour le référencement Google.
+- **Du HTML et du CSS partout** : on écrit des balises `main`, `section` ou `button` et du CSS (Tailwind v4 compris), et One les traduit en composants natifs sur mobile.
+- **Plus de 45 composants natifs et plus de 60 services de l’appareil** : notifications, paiements intégrés, passkeys (connexion sans mot de passe), stockage sécurisé, localisation, mises à jour à distance.
+
+Côté hébergement, la partie web se déploie sur un serveur Bun ou Node, sur Cloudflare, sur Vercel, ou en site statique (des fichiers simples, sans serveur).
+
+## Les chiffres publiés, et ce qu’ils ne disent pas
+
+L’équipe de One publie une page de mesures très détaillée, datée et outillée. Elle compare One à React Native, à Next.js et aux outils natifs d’Apple et de Google. Quelques lignes représentatives :
+
+| Mesure (publiée par One, décembre 2026) | One | Comparaison |
+| --- | --- | --- |
+| Lancement d’une longue liste sur iPad Pro | 390 ms | 1 682 ms avec React Native |
+| Mémoire au premier affichage sur iPad Pro | 44,2 Mo | 148,7 Mo avec React Native |
+| Taille estimée de l’application iOS à télécharger | 32,40 Mo | 6,23 Mo avec React Native |
+| Défilement de 5 000 lignes sur Android : images saccadées | 24,7 % | 2,1 % avec React Native |
+| JavaScript chargé sur la page d’accueil web | 88,6 Ko | 147,3 Ko avec Next.js |
+
+Trois remarques avant de s’enthousiasmer :
+
+1. **Ce sont les chiffres de l’éditeur.** Ils sont précis (appareil, version, date), mais personne d’indépendant ne les a encore refaits à ma connaissance.
+2. **One ne gagne pas partout.** La même page montre une application iOS environ cinq fois plus lourde à télécharger, et un défilement moins fluide que React Native sur le téléphone Android testé. L’honnêteté de ces lignes est d’ailleurs plutôt bon signe.
+3. **Un écart de 1,3 seconde au lancement compte pour une application ouverte vingt fois par jour.** Pour une application interne consultée de temps en temps, ce sera rarement le critère qui décide.
+
+## Les limites à connaître avant de choisir One
+
+- **Un outil qui bouge très vite.** Sur GitHub, la version 3.2.0 est sortie le 8 décembre 2026 et la 3.8.0 le 14 décembre 2026 : sept versions mineures en une semaine. Pour un projet qui doit tourner des années, cela veut dire des mises à jour fréquentes et des changements possibles.
+- **Une communication encore en transition.** Le 14/12/2026, la page d’accueil d’onestack.dev présentait encore One 2 (« One v2 is out ») pendant que la documentation décrivait la version 3. Rien de grave, mais c’est le signe d’un produit en pleine bascule.
+- **Pas de Windows pour développer.** L’outil s’installe sur les Mac à puce Apple et sur Linux. Tester sur iPhone demande un Mac avec Xcode, comme pour toute application iOS.
+- **Moins de développeurs formés.** React Native et Flutter ont des communautés immenses. Avec One, trouver un second développeur pour reprendre le projet sera plus difficile, et c’est un vrai risque pour une petite entreprise.
+- **Une migration progressive possible.** Bon point : une application React Native existante peut passer à One écran par écran, avec un réglage de compatibilité prévu par la documentation.
+
+## One, React Native, Flutter ou un simple site : que choisir ?
+
+| Votre besoin | Ce qui est raisonnable aujourd’hui |
+| --- | --- |
+| Être trouvé sur Google, présenter vos services | Un site vitrine. Pas besoin d’application. |
+| Un outil interne pour vos équipes (devis, rapports, planning) | Une application web installable, souvent suffisante |
+| Une application sur les stores, à maintenir des années | React Native ou Flutter, plus éprouvés |
+| Une application sur les stores et un site, avec une équipe à l’aise en React et prête à suivre les mises à jour | One mérite un prototype |
+
+Une application web installable (on dit aussi PWA) s’ouvre depuis une icône sur le téléphone, comme une application, sans passer par l’App Store. Pour beaucoup de TPE, c’est la bonne première étape. Pour un exemple concret d’outil métier, voyez [Réglet, une application pour le BTP](/articles/application-metier-sur-mesure-btp/).
+
+## Mon avis de développeur
+
+One 3 est le projet le plus ambitieux que j’aie vu dans l’écosystème React depuis longtemps : un seul outil pour compiler, tester, vérifier l’accessibilité et déployer, avec de vrais composants natifs et un web propre pour Google. La documentation est même pensée pour les assistants de code par IA, avec un serveur MCP (un connecteur qui leur donne la doc et les commandes de vérification).
+
+Mais une version publiée depuis quelques jours, qui change presque chaque jour, n’est pas ce que je proposerais pour l’application dont dépend le chiffre d’affaires d’un client. Je le testerai sur des projets internes et je referai le point quand le rythme se sera calmé et que d’autres que l’éditeur auront mesuré ses performances.
+
+<PreparationChecklist
+  legend="Avant de choisir One pour votre projet"
+  countLabel="points vérifiés"
+  doneLabel="Vous pouvez en parler sereinement avec votre développeur."
+  items={[
+    "J’ai vraiment besoin d’une application sur les stores, pas seulement d’un site",
+    "Mon développeur connaît déjà React",
+    "Quelqu’un est prévu pour suivre les mises à jour chaque mois",
+    "Un prototype sur un écran clé a été testé sur un vrai téléphone Android et un iPhone",
+    "Une solution de repli est prévue si le projet One ralentit",
+  ]}
+  note="Si une seule case reste vide, commencez plutôt par un site ou une application web installable."
+/>
+
+## Site ou application : parlons-en
+
+Je suis développeur web freelance à Achères, dans les Yvelines. Vous hésitez entre un site, une application web ou une application sur les stores ? On part de votre besoin réel, et je vous dis franchement quand une application n’est pas nécessaire. Ma page [développeur web freelance](/services/developpeur-web-freelance/) présente ce que je fais ; pour comparer les profils, lisez [comment choisir un développeur web](/articles/choisir-developpeur-web/).
+
+## Questions fréquentes
+
+### One est-il gratuit ?
+
+Oui. One est open source, sous licence MIT : on peut l’utiliser gratuitement, y compris pour un projet commercial. Le coût réel est celui du développement et de la maintenance de votre application.
+
+### One remplace-t-il React Native ?
+
+Pas pour l’instant. One 3 n’utilise plus React Native par défaut, mais il sait reprendre une application React Native existante écran par écran. React Native reste aujourd’hui bien plus répandu et plus éprouvé.
+
+### Peut-on faire un site vitrine avec One ?
+
+Techniquement oui : One produit des pages web lisibles par Google, et peut même exporter un site statique. Mais pour un simple site vitrine, c’est surdimensionné : un outil fait pour le web seul sera plus simple à maintenir.
+
+### Une application faite avec One est-elle plus rapide ?
+
+D’après les mesures publiées par l’équipe de One en décembre 2026, elle se lance plus vite et consomme moins de mémoire que React Native sur iPad. En revanche, elle est plus lourde à télécharger et défile moins bien sur le téléphone Android testé. Ce sont des mesures de l’éditeur, pas encore confirmées par d’autres.
+
+### Faut-il un Mac pour développer avec One ?
+
+Pour tester sur iPhone, oui, comme pour toute application iOS : un Mac à puce Apple avec Xcode. L’outil s’installe aussi sur Linux, mais pas sur Windows d’après la documentation.
+
+## Sources
+
+- [onestack.dev : page d’accueil](https://onestack.dev/) : présentation, origine du projet, lu le 14/12/2026
+- [One : introduction de la documentation](https://onestack.dev/docs/introduction) : fonctionnement de la version 3, plateformes, nombre de composants et services, lu le 14/12/2026
+- [One : benchmarks](https://onestack.dev/docs/benchmarks) : mesures publiées par l’éditeur (iPad Pro, Android, web), lu le 14/12/2026
+- [One : démarrage rapide](https://onestack.dev/docs/quick-start) : installation, systèmes pris en charge, commandes, lu le 14/12/2026
+- [One : routes et déploiement](https://onestack.dev/docs/routing) : modes de rendu web et hébergeurs pris en charge, lu le 14/12/2026
+- [React : créer une application React](https://react.dev/learn/creating-a-react-app) : frameworks recommandés (Next.js, React Router, Expo) et leurs mainteneurs, lu le 14/12/2026
+- [Dépôt GitHub onejs/one](https://github.com/onejs/one) : licence MIT, date de création, étoiles et versions publiées, lu le 14/12/2026

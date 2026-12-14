@@ -104,6 +104,10 @@ export const articleServices: Record<string, string[]> = {
   "mentions-legales-site-internet-professionnel": [
     "creation-site-internet-professionnel",
   ],
+  "onestack-framework-one": [
+    "developpement-sur-mesure",
+    "developpeur-web-freelance",
+  ],
   "prix-refonte-site-internet": ["refonte-site-internet"],
   "prix-site-vitrine": ["creation-site-vitrine"],
   "redirection-301": ["refonte-site-internet"],

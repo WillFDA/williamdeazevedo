@@ -33,6 +33,7 @@ const slugs = [
   "charte-graphique-entreprise",
   "redirection-301",
   "bandeau-cookies",
+  "onestack-framework-one",
 ];
 const root = resolve(import.meta.dirname, "..");
 const read = (path) => readFileSync(resolve(root, path), "utf-8");
